@@ -1,0 +1,111 @@
+{% comment %}
+  VERTA · El problema
+
+  Manejo de objeciones antes de que aparezcan. El visitante llega con una
+  creencia previa —"esto no es para mí" o "ya lo probé y lo dejé"— y hasta que
+  no se nombra, el resto del argumento no entra. Por eso se pone la columna
+  "lo que pasa hoy" antes de la propuesta.
+
+  Dos columnas y no una tabla: en móvil una tabla de dos ejes obliga a hacer
+  scroll lateral y se lee mal.
+{% endcomment %}
+
+{{ 'seccion-verta.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="verta-problema color-{{ section.settings.color_scheme }} gradient"
+  style="--pad-top:{{ section.settings.padding_top }}px; --pad-bottom:{{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+
+    <div class="verta-cabecera">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="verta-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="verta-titulo">{{ section.settings.titulo }}</h2>
+      {%- if section.settings.intro != blank -%}
+        <p class="verta-intro">{{ section.settings.intro }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="verta-problema__grid">
+
+      <div class="verta-columna verta-columna--antes">
+        <h3 class="verta-columna__titulo">{{ section.settings.titulo_antes }}</h3>
+        <ul class="verta-columna__lista" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'antes' -%}
+              <li class="verta-columna__item" {{ block.shopify_attributes }}>
+                <span class="verta-columna__marca" aria-hidden="true">&times;</span>
+                {{ block.settings.texto }}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div class="verta-columna verta-columna--despues">
+        <h3 class="verta-columna__titulo">{{ section.settings.titulo_despues }}</h3>
+        <ul class="verta-columna__lista" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'despues' -%}
+              <li class="verta-columna__item" {{ block.shopify_attributes }}>
+                <span class="verta-columna__marca" aria-hidden="true">&check;</span>
+                {{ block.settings.texto }}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VERTA · El problema",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Por qué lo dejaste" },
+    { "type": "text", "id": "titulo", "label": "Titular", "default": "No abandonaste la rutina por vago" },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introducción",
+      "default": "La abandonaste porque tenía siete pasos, olía a perfume y nadie te explicó para qué servía cada frasco."
+    },
+    { "type": "text", "id": "titulo_antes", "label": "Título columna izquierda", "default": "Lo que hay en el baño" },
+    { "type": "text", "id": "titulo_despues", "label": "Título columna derecha", "default": "Lo que hace falta" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Esquema de color", "default": "scheme-2" },
+    { "type": "header", "content": "Espaciado" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Arriba", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Abajo", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "antes",
+      "name": "Punto · problema",
+      "settings": [
+        { "type": "text", "id": "texto", "label": "Texto", "default": "Un gel de ducha usado como limpiador facial" }
+      ]
+    },
+    {
+      "type": "despues",
+      "name": "Punto · solución",
+      "settings": [
+        { "type": "text", "id": "texto", "label": "Texto", "default": "Un limpiador con el pH de la piel de la cara" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VERTA · El problema",
+      "blocks": [
+        { "type": "antes" }, { "type": "antes" }, { "type": "antes" },
+        { "type": "despues" }, { "type": "despues" }, { "type": "despues" }
+      ]
+    }
+  ]
+}
+{% endschema %}

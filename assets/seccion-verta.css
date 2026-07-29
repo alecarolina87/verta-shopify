@@ -1,0 +1,1037 @@
+/* ============================================================================
+   VERTA · estilos de las secciones propias
+
+   Los colores NO se escriben aquí: se heredan de los esquemas del tema
+   (--color-foreground, --color-background, --color-button…). Así, si mañana
+   cambia el acento de la marca, se cambia en los ajustes y esto sigue valiendo.
+
+   Lo que sí vive aquí es la forma: tamaños, ritmo y composición.
+   ============================================================================ */
+
+/* ── Antetítulo ─────────────────────────────────────────────────────────── */
+.verta-eyebrow {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(var(--color-button));
+  margin: 0 0 1.4rem;
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+.verta-hero {
+  padding-top: var(--pad-top, 72px);
+  padding-bottom: var(--pad-bottom, 72px);
+}
+
+.verta-hero__inner {
+  display: grid;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .verta-hero__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+  }
+}
+
+.verta-hero__titulo {
+  /* clamp: crece con la pantalla sin pasarse. Evita tener que escribir
+     tamaños distintos para móvil, tablet y escritorio. */
+  font-size: clamp(3.4rem, 6vw, 6.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.8rem;
+  text-wrap: balance;
+}
+
+.verta-hero__sub {
+  font-size: 1.7rem;
+  line-height: 1.6;
+  max-width: 46ch;
+  margin: 0 0 3rem;
+  opacity: 0.78;
+}
+
+/* ── Bloque de compra ───────────────────────────────────────────────────── */
+.verta-hero__compra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+}
+
+.verta-precio {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.verta-precio__valor {
+  /* Cifras de ancho fijo: los precios no bailan al cambiar de variante. */
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.verta-precio__nota {
+  font-size: 1.3rem;
+  opacity: 0.6;
+}
+
+.verta-form {
+  margin: 0;
+}
+
+.verta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 5.2rem;
+  padding: 0 3.2rem;
+  border: 0;
+  border-radius: var(--buttons-radius, 4px);
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.verta-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.verta-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.verta-hero__garantia {
+  margin: 1.6rem 0 0;
+  font-size: 1.3rem;
+  opacity: 0.6;
+}
+
+.verta-hero__aviso {
+  padding: 1.6rem;
+  border: 1px dashed rgba(var(--color-foreground), 0.3);
+  border-radius: 6px;
+  font-size: 1.4rem;
+  opacity: 0.7;
+}
+
+/* ── Imagen ─────────────────────────────────────────────────────────────── */
+.verta-hero__media {
+  position: relative;
+}
+
+.verta-hero__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
+/* En móvil la imagen va primero: el producto se ve antes de leer nada. */
+@media screen and (max-width: 989px) {
+  .verta-hero__media {
+    order: -1;
+  }
+}
+
+/* ── Cabecera común de sección ──────────────────────────────────────────── */
+.verta-cabecera {
+  max-width: 62rem;
+  margin: 0 0 5rem;
+}
+
+.verta-titulo {
+  font-size: clamp(2.8rem, 4.2vw, 4.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.verta-intro {
+  font-size: 1.7rem;
+  line-height: 1.6;
+  margin: 1.6rem 0 0;
+  opacity: 0.72;
+  max-width: 52ch;
+}
+
+/* ── Pasos ──────────────────────────────────────────────────────────────── */
+.verta-pasos {
+  padding-top: var(--pad-top, 88px);
+  padding-bottom: var(--pad-bottom, 88px);
+}
+
+.verta-pasos__grid {
+  display: grid;
+  gap: 3rem;
+}
+
+@media screen and (min-width: 750px) {
+  .verta-pasos__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+  }
+}
+
+.verta-paso__media {
+  position: relative;
+  margin-bottom: 2rem;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(var(--color-foreground), 0.04);
+  aspect-ratio: 4 / 5;
+}
+
+.verta-paso__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* El número del paso: grande y en el acento. Es la señal de orden. */
+.verta-paso__num {
+  position: absolute;
+  top: 1.4rem;
+  left: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.4rem;
+  height: 3.4rem;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* El opcional se marca en gris: no compite con los dos pasos reales. */
+.verta-paso--opcional .verta-paso__num {
+  background: rgba(var(--color-foreground), 0.16);
+  color: rgb(var(--color-foreground));
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.verta-paso--opcional {
+  opacity: 0.72;
+}
+
+.verta-paso__titulo {
+  font-size: 2.2rem;
+  margin: 0 0 0.8rem;
+}
+
+.verta-paso__texto {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  margin: 0;
+  opacity: 0.75;
+}
+
+.verta-paso__pie {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin-top: 1.2rem;
+}
+
+.verta-paso__tiempo {
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--color-button));
+}
+
+.verta-paso__enlace {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.35);
+}
+
+.verta-paso__enlace:hover {
+  border-bottom-color: rgb(var(--color-button));
+}
+
+/* ── Franja de confianza ────────────────────────────────────────────────── */
+.verta-confianza {
+  padding-top: var(--pad-top, 32px);
+  padding-bottom: var(--pad-bottom, 32px);
+}
+
+.verta-confianza__lista {
+  display: grid;
+  gap: 2rem 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media screen and (min-width: 750px) {
+  .verta-confianza__lista {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.verta-confianza__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.verta-confianza__titulo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.verta-confianza__detalle {
+  font-size: 1.3rem;
+  opacity: 0.7;
+}
+
+/* ── El problema ────────────────────────────────────────────────────────── */
+.verta-problema {
+  padding-top: var(--pad-top, 88px);
+  padding-bottom: var(--pad-bottom, 88px);
+}
+
+.verta-problema__grid {
+  display: grid;
+  gap: 3rem;
+}
+
+@media screen and (min-width: 750px) {
+  .verta-problema__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+.verta-columna {
+  padding: 3rem;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--color-foreground), 0.14);
+}
+
+/* La columna del problema se apaga; la de la solución se marca con el acento.
+   La jerarquía la da el color, no el tamaño del texto. */
+.verta-columna--antes {
+  opacity: 0.68;
+}
+
+.verta-columna--despues {
+  border-color: rgb(var(--color-button));
+}
+
+.verta-columna__titulo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 2.4rem;
+}
+
+.verta-columna--despues .verta-columna__titulo {
+  color: rgb(var(--color-button));
+}
+
+.verta-columna__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1.6rem;
+}
+
+.verta-columna__item {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  align-items: start;
+  font-size: 1.6rem;
+  line-height: 1.5;
+}
+
+.verta-columna__marca {
+  font-size: 1.8rem;
+  line-height: 1.35;
+}
+
+.verta-columna--despues .verta-columna__marca {
+  color: rgb(var(--color-button));
+}
+
+/* ── Activos ────────────────────────────────────────────────────────────── */
+.verta-activos {
+  padding-top: var(--pad-top, 88px);
+  padding-bottom: var(--pad-bottom, 88px);
+}
+
+/* Banda de ambiente: apaisada y con la cara del modelo en el tercio superior,
+   que es donde queda al recortar una foto vertical a este formato. */
+.verta-banda {
+  margin: 0 0 5rem;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16 / 6;
+}
+
+@media screen and (max-width: 749px) {
+  .verta-banda {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.verta-banda__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.verta-activos__grid {
+  display: grid;
+  gap: 3rem;
+}
+
+@media screen and (min-width: 750px) {
+  .verta-activos__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+  }
+}
+
+.verta-activo {
+  padding-top: 2.4rem;
+  border-top: 2px solid rgb(var(--color-button));
+}
+
+.verta-activo__cantidad {
+  font-size: clamp(3rem, 3.6vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  margin: 0 0 1rem;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--color-button));
+}
+
+.verta-activo__nombre {
+  font-size: 2rem;
+  margin: 0 0 0.8rem;
+}
+
+.verta-activo__texto {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  margin: 0;
+  opacity: 0.75;
+}
+
+.verta-sin {
+  margin-top: 5rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(var(--color-foreground), 0.14);
+}
+
+.verta-sin__titulo {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin: 0 0 1.8rem;
+}
+
+.verta-sin__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.verta-sin__item {
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--color-foreground), 0.22);
+  font-size: 1.4rem;
+}
+
+/* ── Resultados ─────────────────────────────────────────────────────────── */
+.verta-resultados {
+  padding-top: var(--pad-top, 88px);
+  padding-bottom: var(--pad-bottom, 88px);
+}
+
+.verta-resultados__grid {
+  display: grid;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .verta-resultados__grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 6rem;
+  }
+}
+
+.verta-resultados__figura {
+  position: relative;
+  margin: 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.verta-resultados__img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.verta-resultados__etiquetas {
+  position: absolute;
+  top: 1.6rem;
+  left: 1.6rem;
+  right: 1.6rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.verta-resultados__etiquetas span {
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+
+.verta-resultados__texto {
+  display: grid;
+  gap: 3.2rem;
+}
+
+.verta-dato__valor {
+  font-size: clamp(3.2rem, 4vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1;
+  margin: 0 0 0.6rem;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--color-button));
+}
+
+.verta-dato__label {
+  font-size: 1.5rem;
+  margin: 0;
+  opacity: 0.7;
+  max-width: 28ch;
+}
+
+/* El aviso legal: visible y legible, no escondido en letra diminuta. */
+.verta-aviso {
+  margin: 4rem auto 0;
+  max-width: 70ch;
+  font-size: 1.3rem;
+  line-height: 1.6;
+  text-align: center;
+  opacity: 0.55;
+}
+
+/* ── Catálogo ───────────────────────────────────────────────────────────── */
+.verta-productos {
+  padding-top: var(--pad-top, 88px);
+  padding-bottom: var(--pad-bottom, 88px);
+}
+
+.verta-productos__grid {
+  display: grid;
+  gap: 2.4rem;
+  grid-template-columns: 1fr;
+}
+
+@media screen and (min-width: 600px) {
+  .verta-productos__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* auto-fill en vez de un número fijo de columnas: la fila se rellena con las
+   tarjetas que quepan. Así da igual que el catálogo tenga cuatro productos o
+   cinco — no hay que tocar el CSS al añadir uno. */
+@media screen and (min-width: 990px) {
+  .verta-productos__grid {
+    grid-template-columns: repeat(auto-fill, minmax(23rem, 1fr));
+    gap: 2.4rem;
+  }
+}
+
+.verta-card {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--color-foreground), 0.12);
+  background: rgba(var(--color-foreground), 0.03);
+}
+
+/* La tarjeta del pack lleva el borde del acento: es la que queremos que se
+   compre, y en una fila de cuatro precios el ojo va a la que resalta. */
+.verta-card--destacado {
+  border-color: rgb(var(--color-button));
+  border-width: 2px;
+}
+
+.verta-card__media {
+  position: relative;
+  display: block;
+  margin-bottom: 1.8rem;
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: rgba(var(--color-foreground), 0.05);
+}
+
+.verta-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.verta-card__etiqueta {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.verta-card__titulo {
+  font-size: 1.8rem;
+  margin: 0 0 0.6rem;
+}
+
+.verta-card__titulo a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.verta-card__texto {
+  font-size: 1.4rem;
+  line-height: 1.55;
+  margin: 0 0 1.6rem;
+  opacity: 0.72;
+  /* flex-grow empuja precio y botón al fondo: así todas las tarjetas de la
+     fila alinean sus botones aunque los textos tengan distinto largo. */
+  flex-grow: 1;
+}
+
+.verta-card__precio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-bottom: 1.6rem;
+}
+
+.verta-card__valor {
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.verta-card__antes {
+  font-size: 1.5rem;
+  opacity: 0.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.verta-card__ahorro {
+  width: 100%;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: rgb(var(--color-button));
+}
+
+.verta-card__form {
+  margin: 0;
+}
+
+.verta-btn--bloque {
+  width: 100%;
+  min-height: 4.6rem;
+  padding: 0 1.6rem;
+}
+
+/* Variante secundaria: los tres productos sueltos no deben competir con el
+   pack. Mismo tamaño, menos peso visual. */
+.verta-btn--linea {
+  background: transparent;
+  color: rgb(var(--color-foreground));
+  border: 1px solid rgba(var(--color-foreground), 0.3);
+}
+
+.verta-btn--linea:hover {
+  border-color: rgb(var(--color-button));
+  color: rgb(var(--color-button));
+  filter: none;
+}
+
+/* ── Test de piel ───────────────────────────────────────────────────────── */
+.verta-test {
+  padding-top: var(--pad-top, 88px);
+  padding-bottom: var(--pad-bottom, 88px);
+}
+
+.verta-test__form {
+  display: grid;
+  gap: 3.2rem;
+  max-width: 76rem;
+}
+
+.verta-test__pregunta {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.verta-test__legend {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0;
+  font-size: 1.9rem;
+  font-weight: 600;
+  margin-bottom: 1.6rem;
+}
+
+.verta-test__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.verta-test__opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* La opción entera es clicable, no solo el círculo del radio: en móvil, un
+   objetivo de 14 px se falla constantemente. */
+.verta-test__opcion {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--color-foreground), 0.25);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.verta-test__opcion:hover {
+  border-color: rgb(var(--color-foreground));
+}
+
+.verta-test__opcion input {
+  accent-color: rgb(var(--color-button));
+  margin: 0;
+}
+
+/* :has() permite pintar la etiqueta según el estado del radio que contiene,
+   sin añadir una clase con JavaScript. */
+.verta-test__opcion:has(input:checked) {
+  border-color: rgb(var(--color-button));
+  background: rgba(var(--color-button), 0.14);
+}
+
+.verta-test__opcion:has(input:focus-visible) {
+  outline: 2px solid rgb(var(--color-foreground));
+  outline-offset: 2px;
+}
+
+.verta-test__resultados {
+  max-width: 62rem;
+}
+
+.verta-test__resultados:focus {
+  outline: none;
+}
+
+.verta-test__resultados--visible {
+  padding: 3.2rem;
+  border-radius: 10px;
+  border: 2px solid rgb(var(--color-button));
+}
+
+.verta-resultado__intro {
+  font-size: 1.3rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin: 0 0 0.8rem;
+}
+
+.verta-resultado__titulo {
+  font-size: clamp(2.6rem, 3.4vw, 3.6rem);
+  line-height: 1.1;
+  margin: 0 0 1.2rem;
+}
+
+.verta-resultado__texto {
+  font-size: 1.6rem;
+  line-height: 1.6;
+  margin: 0 0 2.4rem;
+  opacity: 0.78;
+}
+
+.verta-resultado__compra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+.verta-resultado__precio {
+  font-size: 2.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.verta-resultado__repetir {
+  margin-top: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 1.4rem;
+  color: inherit;
+  opacity: 0.6;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ── Reseñas ────────────────────────────────────────────────────────────── */
+.verta-resenas {
+  padding-top: var(--pad-top, 88px);
+  padding-bottom: var(--pad-bottom, 88px);
+}
+
+.verta-resenas__grid {
+  display: grid;
+  gap: 2.4rem;
+}
+
+@media screen and (min-width: 750px) {
+  .verta-resenas__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+}
+
+.verta-resena {
+  margin: 0;
+  padding: 3rem;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--color-foreground), 0.14);
+  display: flex;
+  flex-direction: column;
+}
+
+.verta-resena__estrellas {
+  margin: 0 0 1.6rem;
+  font-size: 1.6rem;
+  letter-spacing: 0.2em;
+  color: rgb(var(--color-button));
+}
+
+.verta-resena__texto {
+  margin: 0 0 2.4rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+.verta-resena__autor {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.verta-resena__detalle {
+  display: block;
+  font-weight: 400;
+  opacity: 0.55;
+  margin-top: 0.3rem;
+}
+
+/* ── Objeciones ─────────────────────────────────────────────────────────── */
+.verta-faq {
+  padding-top: var(--pad-top, 88px);
+  padding-bottom: var(--pad-bottom, 88px);
+}
+
+.verta-faq__lista {
+  max-width: 82rem;
+  border-top: 1px solid rgba(var(--color-foreground), 0.16);
+}
+
+.verta-faq__item {
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.16);
+}
+
+.verta-faq__pregunta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.4rem 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Quita el triangulito por defecto de Safari y Chrome. */
+.verta-faq__pregunta::-webkit-details-marker {
+  display: none;
+}
+
+.verta-faq__icono {
+  position: relative;
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: 0 0 auto;
+}
+
+.verta-faq__icono::before,
+.verta-faq__icono::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgb(var(--color-button));
+  transition: transform 0.2s ease;
+}
+
+.verta-faq__icono::after {
+  transform: rotate(90deg);
+}
+
+/* Abierto: la cruz se vuelve un signo menos. */
+.verta-faq__item[open] .verta-faq__icono::after {
+  transform: rotate(0deg);
+}
+
+.verta-faq__respuesta {
+  padding: 0 0 2.4rem;
+  font-size: 1.6rem;
+  line-height: 1.65;
+  max-width: 68ch;
+  opacity: 0.78;
+}
+
+.verta-faq__respuesta p {
+  margin: 0 0 1.2rem;
+}
+
+.verta-faq__respuesta p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Cierre ─────────────────────────────────────────────────────────────── */
+.verta-cta {
+  padding-top: var(--pad-top, 96px);
+  padding-bottom: var(--pad-bottom, 96px);
+}
+
+.verta-cta__inner {
+  display: grid;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .verta-cta__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+  }
+}
+
+/* La foto del cierre es vertical. Sin un tope de altura, en escritorio se come
+   la pantalla y aleja el botón del texto que lo justifica. Con object-fit se
+   recorta por arriba y por abajo en vez de deformar al modelo. */
+.verta-cta__img {
+  width: 100%;
+  height: auto;
+  max-height: 62rem;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+  border-radius: 8px;
+}
+
+@media screen and (max-width: 989px) {
+  .verta-cta__media {
+    order: -1;
+  }
+}
+
+/* ── Respeta a quien ha pedido menos movimiento en su sistema ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  .verta-btn,
+  .verta-test__opcion,
+  .verta-faq__icono::before,
+  .verta-faq__icono::after {
+    transition: none;
+  }
+}

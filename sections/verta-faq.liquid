@@ -1,0 +1,103 @@
+{% comment %}
+  VERTA · Objeciones
+
+  No son "preguntas frecuentes" de relleno: cada una es una razón concreta por
+  la que alguien cierra la pestaña sin comprar. Van al final, justo antes del
+  último botón, porque es donde aparece la última duda.
+
+  Se usa <details>/<summary> nativo en vez de un acordeón con JavaScript: se
+  abre aunque el JS falle, el buscador lee el contenido igual y el navegador ya
+  trae el comportamiento de teclado hecho.
+
+  Además se emite JSON-LD de tipo FAQPage, que es lo que permite a Google
+  mostrar las preguntas desplegables debajo del resultado de búsqueda.
+{% endcomment %}
+
+{{ 'seccion-verta.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="verta-faq color-{{ section.settings.color_scheme }} gradient"
+  style="--pad-top:{{ section.settings.padding_top }}px; --pad-bottom:{{ section.settings.padding_bottom }}px;"
+  id="preguntas"
+>
+  <div class="page-width">
+
+    <div class="verta-cabecera">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="verta-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="verta-titulo">{{ section.settings.titulo }}</h2>
+    </div>
+
+    <div class="verta-faq__lista">
+      {%- for block in section.blocks -%}
+        <details class="verta-faq__item" {{ block.shopify_attributes }}>
+          <summary class="verta-faq__pregunta">
+            {{ block.settings.pregunta }}
+            <span class="verta-faq__icono" aria-hidden="true"></span>
+          </summary>
+          <div class="verta-faq__respuesta">{{ block.settings.respuesta }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{%- comment -%}
+  Datos estructurados. `json` escapa comillas y saltos de línea, que es
+  justo lo que rompe un JSON-LD escrito a mano.
+{%- endcomment -%}
+{% capture faq_ld %}
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for block in section.blocks -%}
+      {
+        "@type": "Question",
+        "name": {{ block.settings.pregunta | json }},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {{ block.settings.respuesta | strip_html | json }}
+        }
+      }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ]
+}
+{% endcapture %}
+<script type="application/ld+json">{{ faq_ld }}</script>
+
+{% schema %}
+{
+  "name": "VERTA · Objeciones",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Antes de que preguntes" },
+    { "type": "text", "id": "titulo", "label": "Titular", "default": "Lo que nos preguntáis siempre" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Esquema de color", "default": "scheme-3" },
+    { "type": "header", "content": "Espaciado" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Arriba", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Abajo", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "pregunta",
+      "name": "Pregunta",
+      "settings": [
+        { "type": "text", "id": "pregunta", "label": "Pregunta" },
+        { "type": "richtext", "id": "respuesta", "label": "Respuesta" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VERTA · Objeciones",
+      "blocks": [
+        { "type": "pregunta" }, { "type": "pregunta" },
+        { "type": "pregunta" }, { "type": "pregunta" }
+      ]
+    }
+  ]
+}
+{% endschema %}

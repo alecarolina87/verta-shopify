@@ -1,0 +1,51 @@
+/* ============================================================================
+   VERTA · identidad de marca
+
+   El logotipo es tipográfico a propósito: una imagen de logo pesa, se ve
+   borrosa en pantallas retina si no se exporta a 2x y obliga a rehacerla cada
+   vez que cambia algo. Con texto, escala perfecto, se lee en cualquier tamaño
+   y el buscador lo indexa como nombre de la tienda.
+   ============================================================================ */
+
+.header__heading-link {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.header__heading-link .h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  /* El tracking abierto es lo que convierte un nombre en un logotipo. */
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* El punto en el acento: un detalle mínimo que fija el color de marca en la
+   cabecera sin recurrir a un logo. */
+.header__heading-link .h2::after {
+  content: '.';
+  color: rgb(var(--color-button));
+  /* Sin esto, el tracking de la marca separa el punto de la A y parece un
+     error de maquetación en vez de un remate. */
+  letter-spacing: 0;
+  margin-left: -0.18em;
+}
+
+.header__heading-link:hover .h2 {
+  text-decoration: none;
+}
+
+/* Menú: pequeño, espaciado y en mayúsculas. Compite menos con el titular del
+   hero, que es donde queremos la atención. */
+.header__menu-item {
+  font-size: 1.3rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Pie: mismo tratamiento del nombre para que cierre igual que abre. */
+.footer__content-top .footer-block__heading,
+.footer-block__details-content .h4 {
+  letter-spacing: 0.06em;
+}

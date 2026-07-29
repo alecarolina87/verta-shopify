@@ -1,0 +1,138 @@
+{% comment %}
+  VERTA · Cierre
+
+  El último botón de la página. Repite la oferta principal porque quien llega
+  hasta aquí ha leído todo y ya no va a subir a buscar el del hero.
+
+  El precio y la disponibilidad vuelven a salir del producto: si el pack se
+  agota, este botón se desactiva solo.
+{% endcomment %}
+
+{{ 'seccion-verta.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="verta-cta color-{{ section.settings.color_scheme }} gradient"
+  style="--pad-top:{{ section.settings.padding_top }}px; --pad-bottom:{{ section.settings.padding_bottom }}px;"
+>
+  <div class="verta-cta__inner page-width">
+
+    <div class="verta-cta__texto">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="verta-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      <h2 class="verta-hero__titulo">{{ section.settings.titulo }}</h2>
+
+      {%- if section.settings.subtitulo != blank -%}
+        <p class="verta-hero__sub">{{ section.settings.subtitulo }}</p>
+      {%- endif -%}
+
+      {%- assign producto = section.settings.producto -%}
+      {%- if producto != blank -%}
+        {%- assign variante = producto.selected_or_first_available_variant -%}
+
+        <div class="verta-hero__compra">
+          <div class="verta-precio">
+            <span class="verta-precio__valor">{{ variante.price | money }}</span>
+            {%- if variante.compare_at_price > variante.price -%}
+              <span class="verta-precio__nota">
+                <s>{{ variante.compare_at_price | money }}</s> comprados por separado
+              </span>
+            {%- elsif section.settings.nota_precio != blank -%}
+              <span class="verta-precio__nota">{{ section.settings.nota_precio }}</span>
+            {%- endif -%}
+          </div>
+
+          {%- form 'product', producto, class: 'verta-form' -%}
+            <input type="hidden" name="id" value="{{ variante.id }}">
+            <button
+              type="submit"
+              name="add"
+              class="verta-btn"
+              {% unless variante.available %}disabled{% endunless %}
+            >
+              {%- if variante.available -%}
+                {{ section.settings.texto_boton }}
+              {%- else -%}
+                Agotado
+              {%- endif -%}
+            </button>
+          {%- endform -%}
+        </div>
+
+        {%- if section.settings.garantia != blank -%}
+          <p class="verta-hero__garantia">{{ section.settings.garantia }}</p>
+        {%- endif -%}
+      {%- else -%}
+        <p class="verta-hero__aviso">
+          Elige el producto del cierre en los ajustes de esta sección.
+        </p>
+      {%- endif -%}
+    </div>
+
+    <div class="verta-cta__media">
+      {%- comment -%}
+        Si no se sube una imagen propia, se usa la del producto en vez de un
+        archivo con nombre fijo. Un nombre escrito a mano se rompe en cuanto
+        alguien renombra el archivo, y una imagen rota en el último bloque de
+        la página es justo donde más caro sale.
+      {%- endcomment -%}
+      {%- if section.settings.imagen != blank -%}
+        {{
+          section.settings.imagen
+          | image_url: width: 1200
+          | image_tag: loading: 'lazy', widths: '400, 700, 1000, 1200', sizes: '(min-width: 990px) 45vw, 100vw', class: 'verta-cta__img', alt: section.settings.imagen_alt
+        }}
+      {%- elsif section.settings.imagen_tema != blank -%}
+        {{ section.settings.imagen_tema | asset_url | img_tag: section.settings.imagen_alt, 'verta-cta__img' }}
+      {%- elsif producto.featured_image != blank -%}
+        {{
+          producto.featured_image
+          | image_url: width: 1200
+          | image_tag: loading: 'lazy', widths: '400, 700, 1000, 1200', sizes: '(min-width: 990px) 45vw, 100vw', class: 'verta-cta__img', alt: producto.title
+        }}
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VERTA · Cierre",
+  "tag": "section",
+  "settings": [
+    { "type": "product", "id": "producto", "label": "Producto" },
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Empieza hoy" },
+    { "type": "text", "id": "titulo", "label": "Titular", "default": "Cinco minutos al día. Nada más." },
+    {
+      "type": "textarea",
+      "id": "subtitulo",
+      "label": "Subtítulo",
+      "default": "Si en 30 días no notas la diferencia, te devolvemos el dinero aunque el bote esté empezado."
+    },
+    { "type": "text", "id": "texto_boton", "label": "Texto del botón", "default": "Quiero el pack" },
+    { "type": "text", "id": "nota_precio", "label": "Nota junto al precio", "default": "Limpiador 150 ml + crema 50 ml" },
+    { "type": "text", "id": "garantia", "label": "Línea de garantía", "default": "Envío en 24 h · Devolución gratuita" },
+    { "type": "image_picker", "id": "imagen", "label": "Imagen" },
+    {
+      "type": "text",
+      "id": "imagen_tema",
+      "label": "Imagen incluida en el tema",
+      "info": "Nombre del archivo en assets. Se usa si no subes una imagen propia."
+    },
+    {
+      "type": "text",
+      "id": "imagen_alt",
+      "label": "Texto alternativo de la imagen",
+      "info": "Lo lee quien no puede ver la foto. Descríbela en una frase.",
+      "default": "Un hombre sostiene el sérum y la crema hidratante de VERTA"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Esquema de color", "default": "scheme-1" },
+    { "type": "header", "content": "Espaciado" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Arriba", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Abajo", "default": 96 }
+  ],
+  "presets": [{ "name": "VERTA · Cierre" }]
+}
+{% endschema %}

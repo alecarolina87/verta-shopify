@@ -1,0 +1,100 @@
+{% comment %}
+  VERTA · Resultados
+
+  Muestra una comparativa antes/después. Lleva un aviso obligatorio debajo:
+  una imagen de resultados es una afirmación de eficacia, y sin estudio detrás
+  hay que decir que es ilustrativa. El aviso es un ajuste editable, no texto
+  fijo, para que quien lleve la tienda pueda adaptarlo a lo que exija su
+  normativa.
+{% endcomment %}
+
+{{ 'seccion-verta.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="verta-resultados color-{{ section.settings.color_scheme }} gradient"
+  style="--pad-top:{{ section.settings.padding_top }}px; --pad-bottom:{{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+
+    <div class="verta-cabecera">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="verta-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="verta-titulo">{{ section.settings.titulo }}</h2>
+    </div>
+
+    <div class="verta-resultados__grid">
+      <figure class="verta-resultados__figura">
+        {%- if section.settings.imagen != blank -%}
+          {{
+            section.settings.imagen
+            | image_url: width: 1200
+            | image_tag: loading: 'lazy', widths: '500, 800, 1200', class: 'verta-resultados__img', alt: 'Comparativa antes y después del uso de la rutina'
+          }}
+        {%- else -%}
+          {{ 'antes-despues.png' | asset_url | img_tag: 'Comparativa antes y después', 'verta-resultados__img' }}
+        {%- endif -%}
+
+        <div class="verta-resultados__etiquetas" aria-hidden="true">
+          <span>{{ section.settings.etiqueta_antes }}</span>
+          <span>{{ section.settings.etiqueta_despues }}</span>
+        </div>
+      </figure>
+
+      <div class="verta-resultados__texto">
+        {%- for block in section.blocks -%}
+          <div class="verta-dato" {{ block.shopify_attributes }}>
+            <p class="verta-dato__valor">{{ block.settings.valor }}</p>
+            <p class="verta-dato__label">{{ block.settings.etiqueta }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if section.settings.aviso != blank -%}
+      <p class="verta-aviso">{{ section.settings.aviso }}</p>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VERTA · Resultados",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Resultados" },
+    { "type": "text", "id": "titulo", "label": "Titular", "default": "La constancia se nota antes que el producto" },
+    { "type": "image_picker", "id": "imagen", "label": "Imagen comparativa" },
+    { "type": "text", "id": "etiqueta_antes", "label": "Etiqueta izquierda", "default": "Antes" },
+    { "type": "text", "id": "etiqueta_despues", "label": "Etiqueta derecha", "default": "Después" },
+    {
+      "type": "textarea",
+      "id": "aviso",
+      "label": "Aviso legal",
+      "info": "Obligatorio si se muestran resultados. No lo dejes vacío.",
+      "default": "Imagen ilustrativa. Los resultados varían según el tipo de piel, la edad y la constancia. Esta rutina no sustituye el criterio de un dermatólogo."
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Esquema de color", "default": "scheme-1" },
+    { "type": "header", "content": "Espaciado" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Arriba", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Abajo", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "dato",
+      "name": "Dato",
+      "settings": [
+        { "type": "text", "id": "valor", "label": "Valor", "default": "4 semanas" },
+        { "type": "text", "id": "etiqueta", "label": "Etiqueta", "default": "de uso constante en la comparativa" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VERTA · Resultados",
+      "blocks": [{ "type": "dato" }, { "type": "dato" }]
+    }
+  ]
+}
+{% endschema %}

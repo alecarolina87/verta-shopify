@@ -1,0 +1,141 @@
+{% comment %}
+  VERTA · Activos
+
+  Quien compra cosmética masculina por primera vez no sabe leer un INCI, pero sí
+  reconoce dos cosas: un porcentaje y una lista de lo que NO lleva. La columna
+  de exclusiones vende tanto como la de ingredientes, porque responde a la
+  objeción real: "no quiero oler a colonia ni que me irrite".
+
+  Los porcentajes son un ajuste editable: si mañana cambia la fórmula, se
+  cambia en el panel y no hay que tocar código.
+{% endcomment %}
+
+{{ 'seccion-verta.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="verta-activos color-{{ section.settings.color_scheme }} gradient"
+  style="--pad-top:{{ section.settings.padding_top }}px; --pad-bottom:{{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+
+    <div class="verta-cabecera">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="verta-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="verta-titulo">{{ section.settings.titulo }}</h2>
+      {%- if section.settings.intro != blank -%}
+        <p class="verta-intro">{{ section.settings.intro }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%}
+      Banda de ambiente. No es decoración: entre esta sección y el test hay
+      mucho texto seguido, y una foto de alguien usando el producto rompe ese
+      bloque y recuerda para qué sirve todo lo que se está leyendo.
+
+      Se recorta en formato apaisado con object-fit para que no importe la
+      proporción de la foto que se suba.
+    {%- endcomment -%}
+    {%- if section.settings.imagen != blank or section.settings.imagen_tema != blank -%}
+      <div class="verta-banda">
+        {%- if section.settings.imagen != blank -%}
+          {{
+            section.settings.imagen
+            | image_url: width: 1800
+            | image_tag: loading: 'lazy', widths: '600, 1000, 1400, 1800', sizes: '100vw', class: 'verta-banda__img', alt: section.settings.imagen_alt
+          }}
+        {%- else -%}
+          {{ section.settings.imagen_tema | asset_url | img_tag: section.settings.imagen_alt, 'verta-banda__img' }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="verta-activos__grid">
+      {%- for block in section.blocks -%}
+        <article class="verta-activo" {{ block.shopify_attributes }}>
+          {%- if block.settings.cantidad != blank -%}
+            <p class="verta-activo__cantidad">{{ block.settings.cantidad }}</p>
+          {%- endif -%}
+          <h3 class="verta-activo__nombre">{{ block.settings.nombre }}</h3>
+          <p class="verta-activo__texto">{{ block.settings.texto }}</p>
+        </article>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.sin_lista != blank -%}
+      <div class="verta-sin">
+        <p class="verta-sin__titulo">{{ section.settings.sin_titulo }}</p>
+        <ul class="verta-sin__lista" role="list">
+          {%- comment -%}
+            La lista se escribe separada por comas en un solo campo: es más
+            cómodo de editar que seis bloques para seis palabras.
+          {%- endcomment -%}
+          {%- assign exclusiones = section.settings.sin_lista | split: ',' -%}
+          {%- for item in exclusiones -%}
+            <li class="verta-sin__item">{{ item | strip }}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VERTA · Activos",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Qué lleva dentro" },
+    { "type": "text", "id": "titulo", "label": "Titular", "default": "Tres activos que sí hacen algo" },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introducción",
+      "default": "Fórmulas cortas, con la concentración escrita en el bote. Si un ingrediente no tiene una función clara, no está."
+    },
+    { "type": "image_picker", "id": "imagen", "label": "Foto de ambiente" },
+    {
+      "type": "text",
+      "id": "imagen_tema",
+      "label": "Imagen incluida en el tema",
+      "info": "Nombre del archivo en assets. Se usa si no subes una foto propia."
+    },
+    {
+      "type": "text",
+      "id": "imagen_alt",
+      "label": "Texto alternativo de la foto",
+      "default": "Un hombre se limpia la cara con el limpiador facial"
+    },
+    { "type": "text", "id": "sin_titulo", "label": "Título de exclusiones", "default": "Y lo que no lleva" },
+    {
+      "type": "textarea",
+      "id": "sin_lista",
+      "label": "Exclusiones",
+      "info": "Separadas por comas.",
+      "default": "Sin perfume, Sin alcohol denat., Sin colorantes, Sin aceites minerales, No testado en animales"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Esquema de color", "default": "scheme-3" },
+    { "type": "header", "content": "Espaciado" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Arriba", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Abajo", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "activo",
+      "name": "Activo",
+      "settings": [
+        { "type": "text", "id": "cantidad", "label": "Concentración", "default": "5 %" },
+        { "type": "text", "id": "nombre", "label": "Nombre", "default": "Niacinamida" },
+        { "type": "textarea", "id": "texto", "label": "Qué hace", "default": "Regula la grasa y baja el enrojecimiento del afeitado." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VERTA · Activos",
+      "blocks": [{ "type": "activo" }, { "type": "activo" }, { "type": "activo" }]
+    }
+  ]
+}
+{% endschema %}

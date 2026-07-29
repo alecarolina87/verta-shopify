@@ -1,0 +1,57 @@
+{% comment %}
+  VERTA · Franja de confianza
+
+  Va justo debajo del hero porque ahí es donde aparece la primera duda: "¿y si
+  no me va bien?". Son promesas de la tienda (envío, devolución, formulación),
+  no cifras de ventas: un dato inventado se nota y hunde la credibilidad de
+  todo lo demás.
+{% endcomment %}
+
+{{ 'seccion-verta.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="verta-confianza color-{{ section.settings.color_scheme }} gradient"
+  style="--pad-top:{{ section.settings.padding_top }}px; --pad-bottom:{{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+    <ul class="verta-confianza__lista" role="list">
+      {%- for block in section.blocks -%}
+        <li class="verta-confianza__item" {{ block.shopify_attributes }}>
+          <span class="verta-confianza__titulo">{{ block.settings.titulo }}</span>
+          {%- if block.settings.detalle != blank -%}
+            <span class="verta-confianza__detalle">{{ block.settings.detalle }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VERTA · Confianza",
+  "tag": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Esquema de color", "default": "scheme-4" },
+    { "type": "header", "content": "Espaciado" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Arriba", "default": 32 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Abajo", "default": 32 }
+  ],
+  "blocks": [
+    {
+      "type": "punto",
+      "name": "Punto",
+      "settings": [
+        { "type": "text", "id": "titulo", "label": "Título", "default": "Envío en 24 h" },
+        { "type": "text", "id": "detalle", "label": "Detalle", "default": "Pedidos antes de las 15:00" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VERTA · Confianza",
+      "blocks": [{ "type": "punto" }, { "type": "punto" }, { "type": "punto" }, { "type": "punto" }]
+    }
+  ]
+}
+{% endschema %}

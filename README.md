@@ -1,99 +1,88 @@
-# Dawn
+# VERTA — landing de cosmética masculina en Shopify
 
-[![Build status](https://github.com/shopify/dawn/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Shopify/dawn/actions/workflows/ci.yml?query=branch%3Amain)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?color=informational)](/.github/CONTRIBUTING.md)
+Tema de Shopify con once secciones propias para una tienda de cuidado facial
+masculino. **VERTA es una marca ficticia**: este proyecto existe como muestra de
+trabajo, no hay negocio detrás, y los testimonios y las imágenes de resultados
+están etiquetados como ilustrativos dentro de la propia página.
 
-[Getting started](#getting-started) |
-[Staying up to date with Dawn changes](#staying-up-to-date-with-dawn-changes) |
-[Developer tools](#developer-tools) |
-[Contributing](#contributing) |
-[Code of conduct](#code-of-conduct) |
-[Theme Store submission](#theme-store-submission) |
-[License](#license)
+Hecho por [Alejandra Ramos](https://alejandra-ramos.vercel.app).
 
-Dawn represents a HTML-first, JavaScript-only-as-needed approach to theme development. It's Shopify's first source available theme with performance, flexibility, and [Online Store 2.0 features](https://www.shopify.com/partners/blog/shopify-online-store) built-in and acts as a reference for building Shopify themes.
+---
 
-* **Web-native in its purest form:** Themes run on the [evergreen web](https://www.w3.org/2001/tag/doc/evergreen-web/). We leverage the latest web browsers to their fullest, while maintaining support for the older ones through progressive enhancement—not polyfills.
-* **Lean, fast, and reliable:** Functionality and design defaults to “no” until it meets this requirement. Code ships on quality. Themes must be built with purpose. They shouldn’t support each and every feature in Shopify.
-* **Server-rendered:** HTML must be rendered by Shopify servers using Liquid. Business logic and platform primitives such as translations and money formatting don’t belong on the client. Async and on-demand rendering of parts of the page is OK, but we do it sparingly as a progressive enhancement.
-* **Functional, not pixel-perfect:** The Web doesn’t require each page to be rendered pixel-perfect by each browser engine. Using semantic markup, progressive enhancement, and clever design, we ensure that themes remain functional regardless of the browser.
+## Qué hay aquí
 
-You can find a more detailed version of our theme code principles in the [contribution guide](https://github.com/Shopify/dawn/blob/main/.github/CONTRIBUTING.md#theme-code-principles).
+El tema parte de **Dawn**, el tema base de Shopify. Lo que se ha construido
+encima es esto:
 
-## Getting started
-We recommend using Dawn as a starting point for theme development. [Learn more on Shopify.dev](https://shopify.dev/themes/getting-started/create).
+| Archivo | Qué es |
+|---|---|
+| `sections/verta-hero.liquid` | Portada con precio y botón de compra reales |
+| `sections/verta-confianza.liquid` | Franja de garantías bajo la portada |
+| `sections/verta-problema.liquid` | Dos columnas: la objeción y la respuesta |
+| `sections/verta-pasos.liquid` | La rutina, con un paso marcable como opcional |
+| `sections/verta-activos.liquid` | Ingredientes, exclusiones y foto de ambiente |
+| `sections/verta-resultados.liquid` | Antes/después con aviso legal obligatorio |
+| `sections/verta-test.liquid` | Recomendador de producto en tres preguntas |
+| `sections/verta-productos.liquid` | Catálogo con carrito directo desde la tarjeta |
+| `sections/verta-resenas.liquid` | Testimonios con aviso de proyecto conceptual |
+| `sections/verta-faq.liquid` | Objeciones plegables + datos estructurados |
+| `sections/verta-cta.liquid` | Cierre repitiendo la oferta principal |
+| `assets/seccion-verta.css` | Estilos de todas las secciones |
+| `assets/verta-marca.css` | Logotipo tipográfico, cabecera y pie |
+| `assets/verta-test.js` | Componente del test (~80 líneas, sin librerías) |
 
-> If you're building a theme for the Shopify Theme Store, then you can use Dawn as a starting point. However, the theme that you submit needs to be [substantively different from Dawn](https://shopify.dev/themes/store/requirements#uniqueness) so that it provides added value for merchants. Learn about the [ways that you can use Dawn](https://shopify.dev/themes/tools/dawn#ways-to-use-dawn).
+Las **once secciones son editables desde el panel de Shopify**: titulares,
+textos, imágenes, colores y espaciados salen de `{% schema %}`, con bloques
+reordenables y `presets` para poder insertarlas en cualquier plantilla. Nada
+obliga a volver al código para cambiar una campaña.
 
-Please note that the main branch may include code for features not yet released. The "stable" version of Dawn is available in the theme store.
+## Decisiones que sostienen el proyecto
 
-## Staying up to date with Dawn changes
+**Ningún precio está escrito a mano.** Todos salen del catálogo con
+`{{ variante.price | money }}`, y la disponibilidad de
+`variante.available`. Si un producto se agota, el botón se desactiva solo. El
+precio tachado únicamente aparece cuando Shopify tiene un `compare_at_price`
+mayor que el precio actual: no hay forma de anunciar un descuento inexistente.
 
-Say you're building a new theme off Dawn but you still want to be able to pull in the latest changes, you can add a remote `upstream` pointing to this Dawn repository.
+**Los colores no están en el CSS.** Se leen de los esquemas del tema
+(`rgb(var(--color-button))`), así que cambiar el acento de la marca es cambiar
+un ajuste, no buscar y reemplazar en la hoja de estilos.
 
-1. Navigate to your local theme folder.
-2. Verify the list of remotes and validate that you have both an `origin` and `upstream`:
-```sh
-git remote -v
-```
-3. If you don't see an `upstream`, you can add one that points to Shopify's Dawn repository:
-```sh
-git remote add upstream https://github.com/Shopify/dawn.git
-```
-4. Pull in the latest Dawn changes into your repository:
-```sh
-git fetch upstream
-git pull upstream main
-```
+**Ninguna sección depende de un nombre de archivo.** Las imágenes se resuelven
+en cascada: la que suba quien lleve la tienda, si no la del producto enganchado,
+y si no la que viene con el tema. Una sección recién instalada nunca se ve rota.
 
-## Developer tools
+**JavaScript solo donde aporta.** El test de piel es un Web Component nativo.
+Los cuatro resultados se pintan desde Liquid y llegan ocultos al navegador; el
+JavaScript únicamente enseña el que corresponde, así que el precio y el botón de
+compra del resultado son los de Shopify. El elemento llega con `hidden` puesto y
+solo se muestra si el script se ejecuta: si falla, no aparece un formulario
+muerto. Las objeciones usan `<details>` nativo, sin JavaScript.
 
-There are a number of really useful tools that the Shopify Themes team uses during development. Dawn is already set up to work with these tools.
+**Accesibilidad y SEO como parte del trabajo, no como repaso final.** Preguntas
+del test en `fieldset`/`legend` con radios, resultado en una región `aria-live`
+que recibe el foco al aparecer, etiqueta completa clicable para no fallar el
+objetivo en móvil, `prefers-reduced-motion` respetado, texto alternativo escrito
+a mano en las fotos de ambiente y `FAQPage` en JSON-LD generado con el filtro
+`json` para que no lo rompa una comilla.
 
-### Shopify CLI
+**Avisos legales editables, no texto fijo.** La sección de resultados y la de
+reseñas llevan su aviso como ajuste del panel, para que se adapte a lo que exija
+la normativa de cada país.
 
-[Shopify CLI](https://github.com/Shopify/shopify-cli) helps you build Shopify themes faster and is used to automate and enhance your local development workflow. It comes bundled with a suite of commands for developing Shopify themes—everything from working with themes on a Shopify store (e.g. creating, publishing, deleting themes) or launching a development server for local theme development.
-
-You can follow this [quick start guide for theme developers](https://shopify.dev/docs/themes/tools/cli) to get started.
-
-### Theme Check
-
-We recommend using [Theme Check](https://github.com/shopify/theme-check) as a way to validate and lint your Shopify themes.
-
-We've added Theme Check to Dawn's [list of VS Code extensions](/.vscode/extensions.json) so if you're using Visual Studio Code as your code editor of choice, you'll be prompted to install the [Theme Check VS Code](https://marketplace.visualstudio.com/items?itemName=Shopify.theme-check-vscode) extension upon opening VS Code after you've forked and cloned Dawn.
-
-You can also run it from a terminal with the following Shopify CLI command:
+## Ponerlo en marcha
 
 ```bash
-shopify theme check
+shopify theme dev --store TU-TIENDA.myshopify.com
 ```
 
-### Continuous Integration
+La plantilla de inicio (`templates/index.json`) espera cinco productos:
+limpiador, crema, sérum, tónico aftershave y un pack. Sin ellos las secciones no
+fallan — muestran un aviso pidiendo que se elija producto en los ajustes.
 
-Dawn uses [GitHub Actions](https://github.com/features/actions) to maintain the quality of the theme. [This is a starting point](https://github.com/Shopify/dawn/blob/main/.github/workflows/ci.yml) and what we suggest to use in order to ensure you're building better themes. Feel free to build off of it!
+## Lo que viene de Dawn
 
-#### Shopify/lighthouse-ci-action
-
-We love fast websites! Which is why we created [Shopify/lighthouse-ci-action](https://github.com/Shopify/lighthouse-ci-action). This runs a series of [Google Lighthouse](https://developers.google.com/web/tools/lighthouse) audits for the home, product and collections pages on a store to ensure code that gets added doesn't degrade storefront performance over time.
-
-#### Shopify/theme-check-action
-
-Dawn runs [Theme Check](#Theme-Check) on every commit via [Shopify/theme-check-action](https://github.com/Shopify/theme-check-action).
-
-## Contributing
-
-Want to make commerce better for everyone by contributing to Dawn? We'd love your help! Please read our [contributing guide](https://github.com/Shopify/dawn/blob/main/.github/CONTRIBUTING.md) to learn about our development process, how to propose bug fixes and improvements, and how to build for Dawn.
-
-## Code of conduct
-
-All developers who wish to contribute through code or issues, please first read our [Code of Conduct](https://github.com/Shopify/dawn/blob/main/.github/CODE_OF_CONDUCT.md).
-
-## Theme Store submission
-
-The [Shopify Theme Store](https://themes.shopify.com/) is the place where Shopify merchants find the themes that they'll use to showcase and support their business. As a theme partner, you can create themes for the Shopify Theme Store and reach an international audience of an ever-growing number of entrepreneurs.
-
-Ensure that you follow the list of [theme store requirements](https://shopify.dev/themes/store/requirements) if you're interested in becoming a [Shopify Theme Partner](https://themes.shopify.com/services/themes/guidelines) and building themes for the Shopify platform.
-
-## License
-
-Copyright (c) 2021-present Shopify Inc. See [LICENSE](/LICENSE.md) for further details.
+Todo lo demás: carrito, ficha de producto, buscador, cuenta de cliente,
+`base.css` y el resto de secciones del tema. Dawn es
+[software de código disponible de Shopify](https://github.com/Shopify/dawn),
+bajo la licencia que consta en [LICENSE.md](LICENSE.md).

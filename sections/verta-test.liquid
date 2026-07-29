@@ -1,0 +1,190 @@
+{% comment %}
+  VERTA · Test de piel
+
+  Un recomendador de tres preguntas. No está aquí como adorno: quien no sabe
+  qué comprar no compra, y en cosmética masculina esa es la fricción principal.
+  Responder tres preguntas convierte "no sé cuál me va" en "esta es la mía".
+
+  Cómo funciona por dentro: cada opción lleva asociada una clave. Al enviar el
+  formulario se cuenta qué clave se ha elegido más veces y se muestra el
+  resultado con esa clave. Todos los resultados se pintan desde Liquid y quedan
+  ocultos; JavaScript solo enseña el que toca. Así el precio y el botón de
+  compra son los reales de Shopify, no datos que el navegador se invente.
+
+  Sin JavaScript la sección no se muestra: es un extra, y una función rota es
+  peor que una función ausente.
+{% endcomment %}
+
+{{ 'seccion-verta.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'verta-test.js' | asset_url }}" defer="defer"></script>
+
+<section
+  class="verta-test color-{{ section.settings.color_scheme }} gradient"
+  style="--pad-top:{{ section.settings.padding_top }}px; --pad-bottom:{{ section.settings.padding_bottom }}px;"
+  id="test-de-piel"
+>
+  <div class="page-width">
+
+    <div class="verta-cabecera">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="verta-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="verta-titulo">{{ section.settings.titulo }}</h2>
+      {%- if section.settings.intro != blank -%}
+        <p class="verta-intro">{{ section.settings.intro }}</p>
+      {%- endif -%}
+    </div>
+
+    <verta-test data-clave-defecto="{{ section.settings.clave_defecto }}" hidden>
+      <form class="verta-test__form">
+
+        {%- assign indice = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'pregunta' -%}
+            {%- assign indice = indice | plus: 1 -%}
+
+            <fieldset class="verta-test__pregunta" {{ block.shopify_attributes }}>
+              <legend class="verta-test__legend">
+                <span class="verta-test__num">{{ indice }}</span>
+                {{ block.settings.texto }}
+              </legend>
+
+              <div class="verta-test__opciones">
+                {%- assign lineas = block.settings.opciones | strip | newline_to_br | split: '<br />' -%}
+                {%- for linea in lineas -%}
+                  {%- assign partes = linea | split: '|' -%}
+                  {%- assign etiqueta = partes[0] | strip -%}
+                  {%- assign clave = partes[1] | strip -%}
+                  {%- if etiqueta == blank -%}{% continue %}{%- endif -%}
+
+                  {%- assign id_opcion = 'p' | append: indice | append: '-o' | append: forloop.index -%}
+                  <label class="verta-test__opcion" for="{{ id_opcion }}">
+                    <input
+                      type="radio"
+                      id="{{ id_opcion }}"
+                      name="pregunta-{{ indice }}"
+                      value="{{ clave }}"
+                      {% if forloop.first %}required{% endif %}
+                    >
+                    <span>{{ etiqueta }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endif -%}
+        {%- endfor -%}
+
+        <button type="submit" class="verta-btn">{{ section.settings.texto_boton }}</button>
+      </form>
+
+      {%- comment -%}
+        Los resultados: todos en el HTML, todos ocultos. aria-live avisa a un
+        lector de pantalla de que ha aparecido contenido nuevo sin recargar.
+      {%- endcomment -%}
+      <div class="verta-test__resultados" role="status" aria-live="polite" tabindex="-1">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'resultado' -%}
+            {%- assign producto = block.settings.producto -%}
+
+            <div class="verta-resultado" data-clave="{{ block.settings.clave }}" hidden {{ block.shopify_attributes }}>
+              <p class="verta-resultado__intro">{{ section.settings.texto_resultado }}</p>
+              <h3 class="verta-resultado__titulo">{{ block.settings.titulo }}</h3>
+              <p class="verta-resultado__texto">{{ block.settings.texto }}</p>
+
+              {%- if producto != blank -%}
+                {%- assign variante = producto.selected_or_first_available_variant -%}
+                <div class="verta-resultado__compra">
+                  <span class="verta-resultado__precio">{{ variante.price | money }}</span>
+                  {%- form 'product', producto, class: 'verta-card__form' -%}
+                    <input type="hidden" name="id" value="{{ variante.id }}">
+                    <button
+                      type="submit"
+                      name="add"
+                      class="verta-btn"
+                      {% unless variante.available %}disabled{% endunless %}
+                    >
+                      {%- if variante.available -%}
+                        Añadir al carrito
+                        <span class="visually-hidden">{{ producto.title }}</span>
+                      {%- else -%}
+                        Agotado
+                      {%- endif -%}
+                    </button>
+                  {%- endform -%}
+                </div>
+              {%- endif -%}
+
+              <button type="button" class="verta-resultado__repetir">Repetir el test</button>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </verta-test>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VERTA · Test de piel",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "30 segundos" },
+    { "type": "text", "id": "titulo", "label": "Titular", "default": "¿No sabes por dónde empezar?" },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introducción",
+      "default": "Tres preguntas y te decimos qué necesitas. Si la respuesta es «nada de momento», también te lo decimos."
+    },
+    { "type": "text", "id": "texto_boton", "label": "Texto del botón", "default": "Ver mi recomendación" },
+    { "type": "text", "id": "texto_resultado", "label": "Texto sobre el resultado", "default": "Lo tuyo es" },
+    {
+      "type": "text",
+      "id": "clave_defecto",
+      "label": "Clave por defecto",
+      "info": "Resultado que se muestra si hay empate.",
+      "default": "pack"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Esquema de color", "default": "scheme-2" },
+    { "type": "header", "content": "Espaciado" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Arriba", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Abajo", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "pregunta",
+      "name": "Pregunta",
+      "settings": [
+        { "type": "text", "id": "texto", "label": "Pregunta", "default": "¿Cómo notas la piel a media tarde?" },
+        {
+          "type": "textarea",
+          "id": "opciones",
+          "label": "Opciones",
+          "info": "Una por línea, con el formato: Etiqueta | clave",
+          "default": "Brilla en frente y nariz | limpiador\nTirante o áspera | crema\nNi una cosa ni otra | pack"
+        }
+      ]
+    },
+    {
+      "type": "resultado",
+      "name": "Resultado",
+      "settings": [
+        { "type": "text", "id": "clave", "label": "Clave", "info": "Debe coincidir con la de las opciones.", "default": "pack" },
+        { "type": "product", "id": "producto", "label": "Producto recomendado" },
+        { "type": "text", "id": "titulo", "label": "Título", "default": "El Pack Esencial" },
+        { "type": "textarea", "id": "texto", "label": "Texto", "default": "La rutina entera en dos frascos." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VERTA · Test de piel",
+      "blocks": [
+        { "type": "pregunta" }, { "type": "pregunta" }, { "type": "pregunta" },
+        { "type": "resultado" }, { "type": "resultado" }, { "type": "resultado" }
+      ]
+    }
+  ]
+}
+{% endschema %}

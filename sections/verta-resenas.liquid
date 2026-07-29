@@ -1,0 +1,100 @@
+{% comment %}
+  VERTA · Reseñas
+
+  Aviso para cuando esto se use en una tienda real: los testimonios deben venir
+  de clientes reales y verificados, normalmente desde una app de reseñas
+  (Judge.me, Loox, Okendo), que además marca cuáles son de compra verificada.
+  Inventar reseñas es publicidad engañosa y en España está sancionado.
+
+  Esta sección es la maqueta editable de esa pieza: la estructura, la jerarquía
+  y el aviso ya están hechos, y el día que se conecte la app se sustituye el
+  contenido de los bloques.
+{% endcomment %}
+
+{{ 'seccion-verta.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="verta-resenas color-{{ section.settings.color_scheme }} gradient"
+  style="--pad-top:{{ section.settings.padding_top }}px; --pad-bottom:{{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+
+    <div class="verta-cabecera">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="verta-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="verta-titulo">{{ section.settings.titulo }}</h2>
+    </div>
+
+    <div class="verta-resenas__grid">
+      {%- for block in section.blocks -%}
+        <figure class="verta-resena" {{ block.shopify_attributes }}>
+          {%- if block.settings.estrellas > 0 -%}
+            <p class="verta-resena__estrellas">
+              <span aria-hidden="true">
+                {%- for i in (1..block.settings.estrellas) -%}&#9733;{%- endfor -%}
+              </span>
+              <span class="visually-hidden">
+                {{ block.settings.estrellas }} de 5 estrellas
+              </span>
+            </p>
+          {%- endif -%}
+
+          <blockquote class="verta-resena__texto">{{ block.settings.texto }}</blockquote>
+
+          <figcaption class="verta-resena__autor">
+            {{ block.settings.autor }}
+            {%- if block.settings.detalle != blank -%}
+              <span class="verta-resena__detalle">{{ block.settings.detalle }}</span>
+            {%- endif -%}
+          </figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.aviso != blank -%}
+      <p class="verta-aviso">{{ section.settings.aviso }}</p>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VERTA · Reseñas",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Lo que dicen" },
+    { "type": "text", "id": "titulo", "label": "Titular", "default": "Gente que tampoco quería una rutina" },
+    {
+      "type": "textarea",
+      "id": "aviso",
+      "label": "Aviso",
+      "info": "En una tienda real, indica aquí cómo se verifican las reseñas.",
+      "default": "Proyecto conceptual. VERTA es una marca ficticia creada como demostración: estos testimonios son de ejemplo y no corresponden a clientes reales."
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Esquema de color", "default": "scheme-1" },
+    { "type": "header", "content": "Espaciado" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Arriba", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Abajo", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "resena",
+      "name": "Reseña",
+      "settings": [
+        { "type": "range", "id": "estrellas", "min": 0, "max": 5, "step": 1, "label": "Estrellas", "default": 5 },
+        { "type": "textarea", "id": "texto", "label": "Texto" },
+        { "type": "text", "id": "autor", "label": "Autor", "default": "Javier R." },
+        { "type": "text", "id": "detalle", "label": "Detalle", "default": "Compró el Pack Esencial" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VERTA · Reseñas",
+      "blocks": [{ "type": "resena" }, { "type": "resena" }, { "type": "resena" }]
+    }
+  ]
+}
+{% endschema %}

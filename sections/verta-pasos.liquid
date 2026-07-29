@@ -1,0 +1,143 @@
+{% comment %}
+  VERTA · Los dos pasos
+
+  Es la sección que sostiene el posicionamiento: frente a marcas que venden
+  rutinas de siete productos, aquí el argumento es que bastan dos. El sérum se
+  presenta como opcional a propósito — decirle a alguien que algo no le hace
+  falta genera más confianza que empujarle a comprarlo.
+
+  Cada paso puede engancharse a un producto real de la tienda. Si lo está, la
+  imagen y el enlace salen del catálogo, así que cambiar la foto del producto
+  en el panel cambia también esta sección: un solo sitio que mantener.
+{% endcomment %}
+
+{{ 'seccion-verta.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="verta-pasos color-{{ section.settings.color_scheme }} gradient"
+  style="--pad-top:{{ section.settings.padding_top }}px; --pad-bottom:{{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+
+    <div class="verta-cabecera">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="verta-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="verta-titulo">{{ section.settings.titulo }}</h2>
+      {%- if section.settings.intro != blank -%}
+        <p class="verta-intro">{{ section.settings.intro }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="verta-pasos__grid">
+      {%- for block in section.blocks -%}
+        {%- assign producto = block.settings.producto -%}
+
+        <article
+          class="verta-paso {% if block.settings.opcional %}verta-paso--opcional{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="verta-paso__media">
+            {%- comment -%}
+              Orden de prioridad de la imagen: la que suba quien lleve la tienda,
+              si no la del producto enganchado, y si no la que viene con el tema.
+              Así la sección nunca se ve rota, ni siquiera recién instalada.
+            {%- endcomment -%}
+            {%- if block.settings.imagen != blank -%}
+              {{
+                block.settings.imagen
+                | image_url: width: 700
+                | image_tag: loading: 'lazy', widths: '300, 500, 700', class: 'verta-paso__img', alt: block.settings.titulo
+              }}
+            {%- elsif producto != blank and producto.featured_image != blank -%}
+              {{
+                producto.featured_image
+                | image_url: width: 700
+                | image_tag: loading: 'lazy', widths: '300, 500, 700', class: 'verta-paso__img', alt: producto.title
+              }}
+            {%- elsif block.settings.imagen_tema != blank -%}
+              {{ block.settings.imagen_tema | asset_url | img_tag: block.settings.titulo, 'verta-paso__img' }}
+            {%- endif -%}
+
+            <span class="verta-paso__num">
+              {%- if block.settings.opcional -%}
+                Opcional
+              {%- else -%}
+                {{ forloop.index }}
+              {%- endif -%}
+            </span>
+          </div>
+
+          <h3 class="verta-paso__titulo">{{ block.settings.titulo }}</h3>
+          <p class="verta-paso__texto">{{ block.settings.texto }}</p>
+
+          <div class="verta-paso__pie">
+            {%- if block.settings.tiempo != blank -%}
+              <span class="verta-paso__tiempo">{{ block.settings.tiempo }}</span>
+            {%- endif -%}
+
+            {%- if producto != blank -%}
+              <a class="verta-paso__enlace" href="{{ producto.url }}">
+                {{ producto.price | money }}
+                <span class="visually-hidden">— ver {{ producto.title }}</span>
+              </a>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VERTA · Pasos",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "La rutina" },
+    { "type": "text", "id": "titulo", "label": "Titular", "default": "Dos pasos. Ni uno más." },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introducción",
+      "default": "La mayoría de rutinas fallan porque son largas. Esta se hace en cinco minutos, mañana y noche."
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Esquema de color", "default": "scheme-3" },
+    { "type": "header", "content": "Espaciado" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Arriba", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Abajo", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "paso",
+      "name": "Paso",
+      "settings": [
+        {
+          "type": "product",
+          "id": "producto",
+          "label": "Producto",
+          "info": "Si lo eliges, la imagen, el precio y el enlace salen del catálogo."
+        },
+        { "type": "image_picker", "id": "imagen", "label": "Imagen propia", "info": "Solo si quieres una foto distinta a la del producto." },
+        {
+          "type": "text",
+          "id": "imagen_tema",
+          "label": "Imagen incluida en el tema",
+          "info": "Nombre del archivo en assets. Se usa mientras no haya producto."
+        },
+        { "type": "text", "id": "titulo", "label": "Título", "default": "Limpia" },
+        { "type": "textarea", "id": "texto", "label": "Texto", "default": "Arrastra la grasa y la contaminación del día sin dejar la piel tirante." },
+        { "type": "text", "id": "tiempo", "label": "Tiempo", "default": "30 segundos" },
+        { "type": "checkbox", "id": "opcional", "label": "Marcar como opcional", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VERTA · Pasos",
+      "blocks": [{ "type": "paso" }, { "type": "paso" }, { "type": "paso" }]
+    }
+  ]
+}
+{% endschema %}

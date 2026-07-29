@@ -1,0 +1,140 @@
+{% comment %}
+  VERTA · Hero
+
+  Todo lo que se ve aquí es editable desde el panel de Shopify: quien lleve la
+  tienda puede cambiar titular, imagen y textos sin tocar código. Eso es lo que
+  hace que una sección sirva para lanzar variantes de una campaña sin llamar a
+  quien la programó.
+
+  El producto se elige con un selector, así que el precio y el botón de compra
+  salen de los datos reales de Shopify, no escritos a mano.
+{% endcomment %}
+
+{{ 'seccion-verta.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="verta-hero color-{{ section.settings.color_scheme }} gradient"
+  style="--pad-top:{{ section.settings.padding_top }}px; --pad-bottom:{{ section.settings.padding_bottom }}px;"
+>
+  <div class="verta-hero__inner page-width">
+
+    <div class="verta-hero__texto">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="verta-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      <h1 class="verta-hero__titulo">{{ section.settings.titulo }}</h1>
+
+      {%- if section.settings.subtitulo != blank -%}
+        <p class="verta-hero__sub">{{ section.settings.subtitulo }}</p>
+      {%- endif -%}
+
+      {%- assign producto = section.settings.producto -%}
+      {%- if producto != blank -%}
+        {%- assign variante = producto.selected_or_first_available_variant -%}
+
+        <div class="verta-hero__compra">
+          <div class="verta-precio">
+            <span class="verta-precio__valor">{{ variante.price | money }}</span>
+            {%- if section.settings.nota_precio != blank -%}
+              <span class="verta-precio__nota">{{ section.settings.nota_precio }}</span>
+            {%- endif -%}
+          </div>
+
+          {%- form 'product', producto, class: 'verta-form' -%}
+            <input type="hidden" name="id" value="{{ variante.id }}">
+            <button
+              type="submit"
+              name="add"
+              class="verta-btn"
+              {% unless variante.available %}disabled{% endunless %}
+            >
+              {%- if variante.available -%}
+                {{ section.settings.texto_boton }}
+              {%- else -%}
+                Agotado
+              {%- endif -%}
+            </button>
+          {%- endform -%}
+        </div>
+
+        {%- if section.settings.garantia != blank -%}
+          <p class="verta-hero__garantia">{{ section.settings.garantia }}</p>
+        {%- endif -%}
+      {%- else -%}
+        <p class="verta-hero__aviso">
+          Elige un producto en los ajustes de esta sección para mostrar el precio
+          y el botón de compra.
+        </p>
+      {%- endif -%}
+    </div>
+
+    <div class="verta-hero__media">
+      {%- comment -%}
+        Igual que en el cierre: primero la imagen que se suba, y si no la del
+        producto. Nada de nombres de archivo escritos a mano.
+
+        Esta sí carga con prioridad alta (eager + fetchpriority) porque es la
+        imagen grande de la primera pantalla: es la que Google mide para la
+        velocidad de carga.
+      {%- endcomment -%}
+      {%- assign imagen_hero = section.settings.imagen | default: producto.featured_image -%}
+      {%- if imagen_hero != blank -%}
+        {{
+          imagen_hero
+          | image_url: width: 1400
+          | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            widths: '400, 600, 800, 1000, 1400',
+            class: 'verta-hero__img',
+            alt: imagen_hero.alt | default: section.settings.titulo
+        }}
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VERTA · Hero",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "producto",
+      "label": "Producto",
+      "info": "De aquí salen el precio y el botón de compra."
+    },
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Cosmética masculina" },
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Titular",
+      "default": "Dos pasos. Cinco minutos. Toda tu rutina."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitulo",
+      "label": "Subtítulo",
+      "default": "Hidratación diaria con ácido hialurónico y niacinamida. Sin perfume, sin siete frascos, sin pensar en ello."
+    },
+    { "type": "text", "id": "texto_boton", "label": "Texto del botón", "default": "Añadir al carrito" },
+    { "type": "text", "id": "nota_precio", "label": "Nota junto al precio", "default": "50 ml · dura 2 meses" },
+    { "type": "text", "id": "garantia", "label": "Línea de garantía", "default": "Envío en 24 h · 30 días para devolverlo" },
+    { "type": "image_picker", "id": "imagen", "label": "Imagen del producto" },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Esquema de color",
+      "default": "scheme-1"
+    },
+    { "type": "header", "content": "Espaciado" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Arriba", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Abajo", "default": 72 }
+  ],
+  "presets": [{ "name": "VERTA · Hero" }]
+}
+{% endschema %}

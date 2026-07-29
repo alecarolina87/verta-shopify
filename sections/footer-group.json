@@ -4,21 +4,43 @@
   "sections": {
     "footer": {
       "type": "footer",
-      "blocks": {},
-      "block_order": [],
+      "blocks": {
+        "marca": {
+          "type": "text",
+          "settings": {
+            "heading": "VERTA",
+            "subtext": "<p>Cosmética masculina sin perfume, formulada en España. Dos pasos, cinco minutos, y a otra cosa.</p>"
+          }
+        },
+        "envios": {
+          "type": "text",
+          "settings": {
+            "heading": "Envíos y devoluciones",
+            "subtext": "<p>Envío en 24 h en península para pedidos hechos antes de las 15:00. Tienes 30 días para devolverlo, aunque el bote esté empezado.</p>"
+          }
+        },
+        "contacto": {
+          "type": "text",
+          "settings": {
+            "heading": "¿Dudas?",
+            "subtext": "<p>Escríbenos a hola@verta.es y te contestamos el mismo día laborable.</p>"
+          }
+        }
+      },
+      "block_order": ["marca", "envios", "contacto"],
       "settings": {
         "color_scheme": "scheme-1",
         "newsletter_enable": true,
-        "newsletter_heading": "Subscribe to our emails",
-        "enable_follow_on_shop": true,
-        "show_social": true,
-        "enable_country_selector": true,
-        "enable_language_selector": true,
+        "newsletter_heading": "Un correo al mes. Ni uno más.",
+        "enable_follow_on_shop": false,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
         "payment_enable": true,
-        "show_policy": true,
+        "show_policy": false,
         "margin_top": 0,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 56,
+        "padding_bottom": 40
       }
     }
   },
