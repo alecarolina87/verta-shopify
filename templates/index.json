@@ -9,7 +9,7 @@
         "subtitulo": "Hidratación diaria con ácido hialurónico y niacinamida. Sin perfume, sin siete frascos, sin pensar en ello.",
         "texto_boton": "Añadir al carrito",
         "nota_precio": "Limpiador 150 ml + crema 50 ml",
-        "garantia": "Envío en 24 h · 30 días para devolverlo",
+        "garantia": "Envío en 24 h · 14 días para devolverlo",
         "color_scheme": "scheme-1",
         "padding_top": 80,
         "padding_bottom": 80
@@ -20,24 +20,41 @@
       "blocks": {
         "c1": {
           "type": "punto",
-          "settings": { "titulo": "Envío en 24 h", "detalle": "Pedidos antes de las 15:00" }
+          "settings": {
+            "titulo": "Envío en 24 h",
+            "detalle": "Pedidos antes de las 15:00"
+          }
         },
         "c2": {
           "type": "punto",
-          "settings": { "titulo": "30 días de prueba", "detalle": "Devolución gratuita, aunque esté empezado" }
+          "settings": {
+            "titulo": "14 días de devolución",
+            "detalle": "Sin abrir y con el precinto intacto"
+          }
         },
         "c3": {
           "type": "punto",
-          "settings": { "titulo": "Sin perfume", "detalle": "Pensado para pieles que se irritan" }
+          "settings": {
+            "titulo": "Sin perfume",
+            "detalle": "Pensado para pieles que se irritan"
+          }
         },
         "c4": {
           "type": "punto",
-          "settings": { "titulo": "Formulado en España", "detalle": "Laboratorio en Barcelona" }
+          "settings": {
+            "titulo": "Formulado en España",
+            "detalle": "Laboratorio en Barcelona"
+          }
         }
       },
-      "block_order": ["c1", "c2", "c3", "c4"],
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
       "settings": {
-        "color_scheme": "scheme-4",
+        "color_scheme": "scheme-3",
         "padding_top": 32,
         "padding_bottom": 32
       }
@@ -47,42 +64,67 @@
       "blocks": {
         "a1": {
           "type": "antes",
-          "settings": { "texto": "El gel de la ducha, que también te pasas por la cara" }
+          "settings": {
+            "texto": "El gel de la ducha, que también te pasas por la cara"
+          }
         },
         "a2": {
           "type": "antes",
-          "settings": { "texto": "Una crema que le has cogido a tu pareja y huele a flores" }
+          "settings": {
+            "texto": "Una crema que le has cogido a tu pareja y huele a flores"
+          }
         },
         "a3": {
           "type": "antes",
-          "settings": { "texto": "Un aftershave que escuece, y a eso lo llamas «que hace efecto»" }
+          "settings": {
+            "texto": "Un aftershave que escuece, y a eso lo llamas «que hace efecto»"
+          }
         },
         "a4": {
           "type": "antes",
-          "settings": { "texto": "Cuatro botes comprados en enero y abandonados en febrero" }
+          "settings": {
+            "texto": "Cuatro botes comprados en enero y abandonados en febrero"
+          }
         },
         "d1": {
           "type": "despues",
-          "settings": { "texto": "Un limpiador al pH de la piel de la cara, que no la deja chirriando" }
+          "settings": {
+            "texto": "Un limpiador al pH de la piel de la cara, que no la deja chirriando"
+          }
         },
         "d2": {
           "type": "despues",
-          "settings": { "texto": "Una crema sin perfume que se absorbe en segundos y no deja brillo" }
+          "settings": {
+            "texto": "Una crema sin perfume que se absorbe en segundos y no deja brillo"
+          }
         },
         "d3": {
           "type": "despues",
-          "settings": { "texto": "Un aftershave que calma la zona en vez de quemarla" }
+          "settings": {
+            "texto": "Un aftershave que calma la zona en vez de quemarla"
+          }
         },
         "d4": {
           "type": "despues",
-          "settings": { "texto": "Dos pasos que puedas repetir 300 días al año sin acordarte de ellos" }
+          "settings": {
+            "texto": "Dos pasos que puedas repetir 300 días al año sin acordarte de ellos"
+          }
         }
       },
-      "block_order": ["a1", "a2", "a3", "a4", "d1", "d2", "d3", "d4"],
+      "block_order": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "d1",
+        "d2",
+        "d3",
+        "d4"
+      ],
       "settings": {
         "eyebrow": "Por qué lo dejaste",
-        "titulo": "No abandonaste la rutina por vago",
-        "intro": "La abandonaste porque tenía siete pasos, olía a perfume y nadie te explicó para qué servía cada frasco.",
+        "titulo": "Si lo dejaste, no fue por falta de ganas",
+        "intro": "Lo dejaste porque la rutina tenía siete pasos, olía a perfume y nadie te explicó para qué servía cada frasco.",
         "titulo_antes": "Lo que hay en el baño",
         "titulo_despues": "Lo que hace falta",
         "color_scheme": "scheme-2",
@@ -120,19 +162,24 @@
           "settings": {
             "producto": "serum-antiedad-30-ml",
             "titulo": "Sérum",
-            "texto": "Para quien ya tiene la rutina hecha y quiere ir más allá. Si estás empezando, no te hace falta.",
+            "texto": "Retinol encapsulado al 0,3 % y péptidos, con escualano para que no descame. Diez segundos por la noche, y es donde de verdad se ve la diferencia.",
             "tiempo": "10 segundos",
+            "etiqueta_opcional": "Extra",
             "imagen_tema": "serum-verta.png",
             "opcional": true
           }
         }
       },
-      "block_order": ["p1", "p2", "p3"],
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
       "settings": {
         "eyebrow": "La rutina",
-        "titulo": "Dos pasos. Ni uno más.",
-        "intro": "La mayoría de rutinas fallan porque son largas. Esta se hace en cinco minutos, mañana y noche. El tercer paso está ahí por si algún día lo quieres, no porque lo necesites.",
-        "color_scheme": "scheme-3",
+        "titulo": "Cuida tu piel en dos pasos",
+        "intro": "Empieza por limpiar e hidratar: mañana y noche, cinco minutos en total. El sérum y el tónico se suman después sin pedirte ni un minuto más, y son los que marcan la diferencia entre una piel cuidada y una piel que se nota.",
+        "color_scheme": "scheme-1",
         "padding_top": 88,
         "padding_bottom": 88
       }
@@ -165,7 +212,11 @@
           }
         }
       },
-      "block_order": ["i1", "i2", "i3"],
+      "block_order": [
+        "i1",
+        "i2",
+        "i3"
+      ],
       "settings": {
         "eyebrow": "Qué lleva dentro",
         "titulo": "Tres activos que sí hacen algo",
@@ -173,8 +224,8 @@
         "imagen_tema": "verta-rutina.png",
         "imagen_alt": "Un hombre se limpia la cara con el limpiador facial de VERTA",
         "sin_titulo": "Y lo que no lleva",
-        "sin_lista": "Sin perfume, Sin alcohol denat., Sin colorantes, Sin aceites minerales, No testado en animales",
-        "color_scheme": "scheme-3",
+        "sin_lista": "Sin perfume\nSin alcohol denat.\nSin colorantes\nSin aceites minerales\nNo testado en animales",
+        "color_scheme": "scheme-2",
         "padding_top": 88,
         "padding_bottom": 88
       }
@@ -184,21 +235,30 @@
       "blocks": {
         "d1": {
           "type": "dato",
-          "settings": { "valor": "2 pasos", "etiqueta": "es toda la rutina, mañana y noche" }
+          "settings": {
+            "valor": "2 pasos",
+            "etiqueta": "es toda la rutina, mañana y noche"
+          }
         },
         "d2": {
           "type": "dato",
-          "settings": { "valor": "5 min", "etiqueta": "al día en total, sumando las dos veces" }
+          "settings": {
+            "valor": "5 min",
+            "etiqueta": "al día en total, sumando las dos veces"
+          }
         }
       },
-      "block_order": ["d1", "d2"],
+      "block_order": [
+        "d1",
+        "d2"
+      ],
       "settings": {
         "eyebrow": "Resultados",
         "titulo": "La constancia se nota antes que el producto",
         "etiqueta_antes": "Antes",
         "etiqueta_despues": "Después",
         "aviso": "Imagen ilustrativa. Los resultados varían según el tipo de piel, la edad y la constancia. Esta rutina no sustituye el criterio de un dermatólogo.",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-4",
         "padding_top": 88,
         "padding_bottom": 88
       }
@@ -242,7 +302,7 @@
             "clave": "limpiador",
             "producto": "limpiador-facial-150-ml",
             "titulo": "Empieza por el limpiador",
-            "texto": "Tu piel produce grasa de más. Limpiarla bien por la noche cambia más cosas que cualquier crema cara."
+            "texto": "Tu piel produce grasa de más. El limpiador es la base sobre la que funciona todo lo demás, así que empieza por ahí y súmale la crema."
           }
         },
         "r3": {
@@ -260,19 +320,27 @@
             "clave": "serum",
             "producto": "serum-antiedad-30-ml",
             "titulo": "Súmale el sérum",
-            "texto": "Si ya limpias e hidratas a diario, el siguiente paso real es el sérum. Si no lo haces todavía, no te hace falta."
+            "texto": "Ya limpias e hidratas a diario, así que el siguiente escalón es el sérum: retinol encapsulado y péptidos que trabajan de noche sobre lo que ya estás haciendo."
           }
         }
       },
-      "block_order": ["q1", "q2", "q3", "r1", "r2", "r3", "r4"],
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
       "settings": {
         "eyebrow": "30 segundos",
         "titulo": "¿No sabes por dónde empezar?",
-        "intro": "Tres preguntas y te decimos qué necesitas. Si la respuesta es «nada de momento», también te lo decimos.",
+        "intro": "Tres preguntas y te decimos por dónde empezar, y qué sumarle después para sacarle todo el partido.",
         "texto_boton": "Ver mi recomendación",
         "texto_resultado": "Lo tuyo es",
         "clave_defecto": "pack",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "padding_top": 88,
         "padding_bottom": 88
       }
@@ -284,7 +352,8 @@
           "type": "producto",
           "settings": {
             "producto": "pack-esencial",
-            "descripcion": "La rutina entera: limpiador y crema. Por donde empieza casi todo el mundo.",
+            "descripcion": "La base de la rutina: limpiador y crema. Por donde empieza casi todo el mundo.",
+            "activos": "Niacinamida 5 %\nÁc. hialurónico 1 %",
             "etiqueta": "El más vendido",
             "destacado": true,
             "imagen_tema": "kit-escencial-verta.png"
@@ -295,6 +364,7 @@
           "settings": {
             "producto": "limpiador-facial-150-ml",
             "descripcion": "Quita la grasa y la contaminación del día sin dejar la piel chirriando.",
+            "activos": "pH 5,5\nTensioactivos suaves",
             "destacado": false,
             "imagen_tema": "limpiador-facial.png"
           }
@@ -303,7 +373,8 @@
           "type": "producto",
           "settings": {
             "producto": "crema-hidratante-50-ml",
-            "descripcion": "Hidrata en segundos y no deja brillo. Con niacinamida al 5 %.",
+            "descripcion": "Hidrata en segundos y no deja brillo. Textura gel, se absorbe sola.",
+            "activos": "Niacinamida 5 %\nÁc. hialurónico 1 %",
             "destacado": false,
             "imagen_tema": "crema-hidratante.png"
           }
@@ -313,6 +384,7 @@
           "settings": {
             "producto": "tonico-aftershave-100-ml",
             "descripcion": "Calma la piel recién afeitada. Sin alcohol, así que no escuece.",
+            "activos": "Bisabolol 0,5 %\nPantenol 2 %",
             "destacado": false,
             "imagen_tema": "tonico-aftershave.png"
           }
@@ -321,19 +393,26 @@
           "type": "producto",
           "settings": {
             "producto": "serum-antiedad-30-ml",
-            "descripcion": "El paso de más, para quien ya tiene la rutina hecha.",
+            "descripcion": "Retinol encapsulado y péptidos. Trabaja de noche sobre las líneas de expresión y la firmeza.",
+            "activos": "Retinol encaps. 0,3 %\nPéptidos 3 %\nEscualano",
             "destacado": false,
             "imagen_tema": "serum-verta.png"
           }
         }
       },
-      "block_order": ["b1", "b2", "b3", "b4", "b5"],
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
       "settings": {
         "eyebrow": "La gama",
         "titulo": "Cuatro productos. Ni un frasco de relleno.",
-        "intro": "Empieza por el pack: es la rutina completa y sale más barato que comprar los botes sueltos. El resto está ahí para reponer solo lo que se te acabe.",
+        "intro": "Empieza por el pack: es la base de la rutina y sale más barato que comprar los botes sueltos. El sérum y el tónico son los que la completan, y puedes sumarlos ahora o cuando el pack se te acabe.",
         "texto_boton": "Añadir",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "padding_top": 88,
         "padding_bottom": 88
       }
@@ -354,9 +433,9 @@
           "type": "resena",
           "settings": {
             "estrellas": 5,
-            "texto": "Lo que me convenció fue que me dijeran que el sérum no me hacía falta todavía. Nadie te dice eso cuando te quiere vender algo.",
+            "texto": "Empecé con el pack y a los dos meses le sumé el sérum. Ahí fue cuando la gente empezó a preguntarme qué estaba haciendo distinto.",
             "autor": "Marc T.",
-            "detalle": "Compró el Pack Esencial"
+            "detalle": "Compró el Pack Esencial y el Sérum"
           }
         },
         "r3": {
@@ -369,7 +448,11 @@
           }
         }
       },
-      "block_order": ["r1", "r2", "r3"],
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ],
       "settings": {
         "eyebrow": "Lo que dicen",
         "titulo": "Gente que tampoco quería una rutina",
@@ -407,7 +490,14 @@
           "type": "pregunta",
           "settings": {
             "pregunta": "¿Y si no me va bien?",
-            "respuesta": "<p>Tienes 30 días desde que lo recibes para devolverlo, aunque el bote esté empezado. La devolución es gratuita: te enviamos la etiqueta por correo y no hace falta que expliques por qué.</p>"
+            "respuesta": "<p>Tienes 14 días desde que lo recibes para devolverlo sin abrir, con el precinto intacto. Te enviamos la etiqueta por correo y no hace falta que expliques por qué.</p><p>Si ya lo has abierto y te ha dado reacción, escríbenos igualmente: eso lo cambiamos siempre.</p>"
+          }
+        },
+        "f6": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "El sérum lleva retinol. ¿No me va a descamar la cara?",
+            "respuesta": "<p>Es la pregunta que más nos hacen. El retinol va <b>encapsulado</b>: se libera poco a poco durante la noche en vez de todo de golpe, que es lo que provoca la descamación. Además lleva escualano, que compensa la sequedad que suele dar.</p><p>Aun así, la primera semana úsalo <b>tres noches, no siete</b>, y sube desde ahí. Y por el día, la crema: el retinol vuelve la piel más sensible al sol.</p>"
           }
         },
         "f5": {
@@ -418,11 +508,18 @@
           }
         }
       },
-      "block_order": ["f1", "f2", "f3", "f4", "f5"],
+      "block_order": [
+        "f1",
+        "f2",
+        "f6",
+        "f3",
+        "f4",
+        "f5"
+      ],
       "settings": {
         "eyebrow": "Antes de que preguntes",
         "titulo": "Lo que nos preguntáis siempre",
-        "color_scheme": "scheme-3",
+        "color_scheme": "scheme-2",
         "padding_top": 88,
         "padding_bottom": 88
       }
@@ -433,13 +530,13 @@
         "producto": "pack-esencial",
         "eyebrow": "Empieza hoy",
         "titulo": "Cinco minutos al día. Nada más.",
-        "subtitulo": "Si en 30 días no notas la diferencia, te devolvemos el dinero aunque el bote esté empezado.",
+        "subtitulo": "Envío en 24 h y 14 días para devolverlo sin abrir. Y si lo abres y te da reacción, lo cambiamos: eso no lo discutimos.",
         "texto_boton": "Quiero el pack",
         "nota_precio": "Limpiador 150 ml + crema 50 ml",
-        "garantia": "Envío en 24 h · Devolución gratuita",
+        "garantia": "Envío gratis a partir de 40 € · Pago seguro",
         "imagen_tema": "modelo-mostrando-productos.png",
         "imagen_alt": "Un hombre sostiene el sérum y la crema hidratante de VERTA",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-3",
         "padding_top": 96,
         "padding_bottom": 96
       }

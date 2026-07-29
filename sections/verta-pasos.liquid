@@ -2,9 +2,12 @@
   VERTA · Los dos pasos
 
   Es la sección que sostiene el posicionamiento: frente a marcas que venden
-  rutinas de siete productos, aquí el argumento es que bastan dos. El sérum se
-  presenta como opcional a propósito — decirle a alguien que algo no le hace
-  falta genera más confianza que empujarle a comprarlo.
+  rutinas de siete productos, aquí el argumento es que con dos ya se empieza.
+
+  El tercer paso se marca como extra, no como prescindible. La diferencia
+  importa: «no te hace falta» cierra la venta, «esto eleva lo que ya haces»
+  la abre. La etiqueta del distintivo es editable para poder probar redacciones
+  sin tocar código.
 
   Cada paso puede engancharse a un producto real de la tienda. Si lo está, la
   imagen y el enlace salen del catálogo, así que cambiar la foto del producto
@@ -61,7 +64,7 @@
 
             <span class="verta-paso__num">
               {%- if block.settings.opcional -%}
-                Opcional
+                {{ block.settings.etiqueta_opcional | default: 'Extra' }}
               {%- else -%}
                 {{ forloop.index }}
               {%- endif -%}
@@ -129,7 +132,14 @@
         { "type": "text", "id": "titulo", "label": "Título", "default": "Limpia" },
         { "type": "textarea", "id": "texto", "label": "Texto", "default": "Arrastra la grasa y la contaminación del día sin dejar la piel tirante." },
         { "type": "text", "id": "tiempo", "label": "Tiempo", "default": "30 segundos" },
-        { "type": "checkbox", "id": "opcional", "label": "Marcar como opcional", "default": false }
+        { "type": "checkbox", "id": "opcional", "label": "Marcar como paso extra", "default": false },
+        {
+          "type": "text",
+          "id": "etiqueta_opcional",
+          "label": "Texto del distintivo",
+          "info": "Solo se usa si el paso está marcado como extra.",
+          "default": "Extra"
+        }
       ]
     }
   ],

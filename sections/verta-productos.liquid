@@ -68,6 +68,27 @@
               <p class="verta-card__texto">{{ block.settings.descripcion }}</p>
             {%- endif -%}
 
+            {%- comment -%}
+              Activos con su concentración. En cosmética es lo que separa un
+              precio justificado de un precio caro: quien duda entre dos botes
+              compara porcentajes, no adjetivos.
+
+              Se escribe uno por línea, no separado por comas: en español la
+              coma es el separador decimal, y «Retinol 0,3 %» se partiría en
+              dos pastillas sin sentido.
+            {%- endcomment -%}
+            {%- if block.settings.activos != blank -%}
+              <ul class="verta-card__activos" role="list">
+                {%- assign lista = block.settings.activos | strip | newline_to_br | split: '<br />' -%}
+                {%- for activo in lista -%}
+                  {%- assign nombre = activo | strip -%}
+                  {%- if nombre != blank -%}
+                    <li>{{ nombre }}</li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+
             <div class="verta-card__precio">
               <span class="verta-card__valor">{{ variante.price | money }}</span>
               {%- comment -%}
@@ -133,6 +154,12 @@
       "settings": [
         { "type": "product", "id": "producto", "label": "Producto" },
         { "type": "textarea", "id": "descripcion", "label": "Frase corta", "info": "Un beneficio, no una lista de ingredientes." },
+        {
+          "type": "textarea",
+          "id": "activos",
+          "label": "Activos",
+          "info": "Uno por línea, con su concentración. No los separes por comas: la coma es el decimal."
+        },
         { "type": "text", "id": "etiqueta", "label": "Etiqueta", "info": "Por ejemplo: El más vendido. Déjalo vacío si no aplica." },
         { "type": "checkbox", "id": "destacado", "label": "Destacar esta tarjeta", "default": false },
         {

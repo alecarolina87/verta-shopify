@@ -24,23 +24,25 @@
   padding-bottom: var(--pad-bottom, 72px);
 }
 
+/* Hero centrado: el texto manda arriba y la foto del producto va debajo, a
+   todo el ancho. Frente al clásico texto-izquierda / imagen-derecha, esto
+   deja el titular solo en la primera pantalla —sin nada que le compita— y
+   convierte la foto en una pieza grande en vez de en media columna. */
 .verta-hero__inner {
   display: grid;
-  gap: 4rem;
-  align-items: center;
+  gap: 5rem;
+  text-align: center;
 }
 
-@media screen and (min-width: 990px) {
-  .verta-hero__inner {
-    grid-template-columns: 1fr 1fr;
-    gap: 6rem;
-  }
+.verta-hero__texto {
+  max-width: 84rem;
+  margin-inline: auto;
 }
 
 .verta-hero__titulo {
   /* clamp: crece con la pantalla sin pasarse. Evita tener que escribir
      tamaños distintos para móvil, tablet y escritorio. */
-  font-size: clamp(3.4rem, 6vw, 6.4rem);
+  font-size: clamp(3.4rem, 6.4vw, 7.2rem);
   line-height: 1.02;
   letter-spacing: -0.02em;
   margin: 0 0 1.8rem;
@@ -50,8 +52,8 @@
 .verta-hero__sub {
   font-size: 1.7rem;
   line-height: 1.6;
-  max-width: 46ch;
-  margin: 0 0 3rem;
+  max-width: 52ch;
+  margin: 0 auto 3rem;
   opacity: 0.78;
 }
 
@@ -60,6 +62,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 2rem;
 }
 
@@ -132,20 +135,18 @@
 /* ── Imagen ─────────────────────────────────────────────────────────────── */
 .verta-hero__media {
   position: relative;
+  /* Tope de ancho para que en pantallas muy grandes la foto no se estire
+     hasta perder el detalle del grabado de los botes. */
+  max-width: 96rem;
+  margin-inline: auto;
+  width: 100%;
 }
 
 .verta-hero__img {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 6px;
-}
-
-/* En móvil la imagen va primero: el producto se ve antes de leer nada. */
-@media screen and (max-width: 989px) {
-  .verta-hero__media {
-    order: -1;
-  }
+  border-radius: 8px;
 }
 
 /* ── Cabecera común de sección ──────────────────────────────────────────── */
@@ -223,17 +224,17 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* El opcional se marca en gris: no compite con los dos pasos reales. */
+/* El paso extra se distingue con un distintivo perfilado en vez de relleno: se
+   lee como un nivel más de la rutina, no como un paso de segunda. Antes iba
+   atenuado con opacidad, y eso lo hacía parecer prescindible. */
 .verta-paso--opcional .verta-paso__num {
-  background: rgba(var(--color-foreground), 0.16);
-  color: rgb(var(--color-foreground));
+  background: transparent;
+  border: 1.5px solid rgb(var(--color-button));
+  color: rgb(var(--color-button));
   font-size: 1.2rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.verta-paso--opcional {
-  opacity: 0.72;
+  backdrop-filter: blur(6px);
 }
 
 .verta-paso__titulo {
@@ -660,6 +661,26 @@
   /* flex-grow empuja precio y botón al fondo: así todas las tarjetas de la
      fila alinean sus botones aunque los textos tengan distinto largo. */
   flex-grow: 1;
+}
+
+/* Los activos van en pastillas pequeñas, no en frase: se leen de un vistazo
+   al comparar dos tarjetas, que es justo el momento en que se decide. */
+.verta-card__activos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.verta-card__activos li {
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--color-foreground), 0.2);
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
 }
 
 .verta-card__precio {

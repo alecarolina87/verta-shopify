@@ -16,7 +16,7 @@
           "type": "text",
           "settings": {
             "heading": "Envíos y devoluciones",
-            "subtext": "<p>Envío en 24 h en península para pedidos hechos antes de las 15:00. Tienes 30 días para devolverlo, aunque el bote esté empezado.</p>"
+            "subtext": "<p>Envío en 24 h en península para pedidos hechos antes de las 15:00. Tienes 14 días para devolverlo sin abrir, y si te da reacción lo cambiamos aunque esté empezado.</p>"
           }
         },
         "contacto": {
@@ -29,7 +29,7 @@
       },
       "block_order": ["marca", "envios", "contacto"],
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-4",
         "newsletter_enable": true,
         "newsletter_heading": "Un correo al mes. Ni uno más.",
         "enable_follow_on_shop": false,

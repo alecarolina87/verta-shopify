@@ -67,12 +67,16 @@
         <p class="verta-sin__titulo">{{ section.settings.sin_titulo }}</p>
         <ul class="verta-sin__lista" role="list">
           {%- comment -%}
-            La lista se escribe separada por comas en un solo campo: es más
-            cómodo de editar que seis bloques para seis palabras.
+            La lista se escribe en un solo campo, una por línea: es más cómodo
+            de editar que seis bloques para seis palabras, y por líneas en vez
+            de por comas para que un decimal («0,5 %») no la parta en dos.
           {%- endcomment -%}
-          {%- assign exclusiones = section.settings.sin_lista | split: ',' -%}
+          {%- assign exclusiones = section.settings.sin_lista | strip | newline_to_br | split: '<br />' -%}
           {%- for item in exclusiones -%}
-            <li class="verta-sin__item">{{ item | strip }}</li>
+            {%- assign texto = item | strip -%}
+            {%- if texto != blank -%}
+              <li class="verta-sin__item">{{ texto }}</li>
+            {%- endif -%}
           {%- endfor -%}
         </ul>
       </div>
@@ -112,8 +116,8 @@
       "type": "textarea",
       "id": "sin_lista",
       "label": "Exclusiones",
-      "info": "Separadas por comas.",
-      "default": "Sin perfume, Sin alcohol denat., Sin colorantes, Sin aceites minerales, No testado en animales"
+      "info": "Una por línea.",
+      "default": "Sin perfume\nSin alcohol denat.\nSin colorantes\nSin aceites minerales\nNo testado en animales"
     },
     { "type": "color_scheme", "id": "color_scheme", "label": "Esquema de color", "default": "scheme-3" },
     { "type": "header", "content": "Espaciado" },
