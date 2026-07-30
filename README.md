@@ -19,11 +19,11 @@ encima es esto:
 | `sections/verta-hero.liquid` | Portada con precio y botón de compra reales |
 | `sections/verta-confianza.liquid` | Franja de garantías bajo la portada |
 | `sections/verta-problema.liquid` | Dos columnas: la objeción y la respuesta |
-| `sections/verta-pasos.liquid` | La rutina, con un paso marcable como opcional |
+| `sections/verta-pasos.liquid` | La rutina, con un tercer paso destacado como extra |
 | `sections/verta-activos.liquid` | Ingredientes, exclusiones y foto de ambiente |
 | `sections/verta-resultados.liquid` | Antes/después con aviso legal obligatorio |
 | `sections/verta-test.liquid` | Recomendador de producto en tres preguntas |
-| `sections/verta-productos.liquid` | Catálogo con carrito directo desde la tarjeta |
+| `sections/verta-productos.liquid` | Catálogo con activos, concentraciones y carrito directo |
 | `sections/verta-resenas.liquid` | Testimonios con aviso de proyecto conceptual |
 | `sections/verta-faq.liquid` | Objeciones plegables + datos estructurados |
 | `sections/verta-cta.liquid` | Cierre repitiendo la oferta principal |
@@ -69,6 +69,27 @@ a mano en las fotos de ambiente y `FAQPage` en JSON-LD generado con el filtro
 **Avisos legales editables, no texto fijo.** La sección de resultados y la de
 reseñas llevan su aviso como ajuste del panel, para que se adapte a lo que exija
 la normativa de cada país.
+
+**Las promesas se ajustan a lo que la ley permite.** La política de devolución
+que aparece en la página son 14 días con el producto sin abrir: es el plazo de
+desistimiento de la venta a distancia en España, y la cosmética desprecintada
+está excluida por higiene. Prometer «devuélvelo aunque esté empezado» convierte
+mejor sobre el papel, pero es una promesa que la tienda no podría sostener.
+
+**Las listas se parten por líneas, no por comas.** En español la coma es el
+separador decimal: un activo escrito como «Retinol 0,3 %» se rompería en dos.
+
+## La pantalla de contraseña
+
+`templates/password.json` usa una sección propia (`verta-password.liquid`) en
+lugar del banner de suscripción por correo que trae Dawn: pedirle el email a
+alguien para avisarle del lanzamiento de una marca que no existe no tiene
+sentido, y esa pantalla es la primera impresión de la tienda.
+
+**No se llega a ver en esta tienda.** Las tiendas de desarrollo de Shopify
+sirven su propia pantalla de contraseña desde la plataforma, por encima de la
+del tema, y no se puede desactivar hasta que la tienda tiene un plan de pago.
+La sección está escrita para cualquier tienda real en modo prelanzamiento.
 
 ## Ponerlo en marcha
 

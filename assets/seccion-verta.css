@@ -1047,6 +1047,111 @@
   }
 }
 
+/* ── Puerta (pantalla de contraseña) ────────────────────────────────────── */
+.verta-puerta {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem;
+  text-align: center;
+}
+
+.verta-puerta__inner {
+  width: 100%;
+  max-width: 62rem;
+}
+
+.verta-puerta__marca {
+  font-family: var(--font-heading-family);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin: 0 0 4rem;
+}
+
+.verta-puerta__marca span {
+  color: rgb(var(--color-button));
+  letter-spacing: 0;
+  margin-left: -0.18em;
+}
+
+.verta-puerta__titulo {
+  font-size: clamp(2.8rem, 5vw, 4.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.8rem;
+  text-wrap: balance;
+}
+
+.verta-puerta__texto {
+  font-size: 1.6rem;
+  line-height: 1.6;
+  opacity: 0.78;
+  margin: 0 auto 3.2rem;
+  max-width: 52ch;
+}
+
+.verta-puerta__texto p {
+  margin: 0;
+}
+
+.verta-puerta__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin: 0;
+}
+
+.verta-puerta__campo {
+  min-height: 5.2rem;
+  padding: 0 1.8rem;
+  min-width: 24rem;
+  border: 1px solid rgba(var(--color-foreground), 0.3);
+  border-radius: var(--inputs-radius, 4px);
+  background: transparent;
+  color: rgb(var(--color-foreground));
+  font-family: inherit;
+  font-size: 1.5rem;
+}
+
+.verta-puerta__campo:focus {
+  outline: 2px solid rgb(var(--color-button));
+  outline-offset: 1px;
+}
+
+.verta-puerta__error {
+  width: 100%;
+  margin: 0.8rem 0 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: rgb(var(--color-button));
+}
+
+/* La pista con la contraseña: visible pero discreta. No es un fallo de
+   seguridad — es una tienda de muestra y no hay nada que proteger. */
+.verta-puerta__pista {
+  margin: 1.6rem 0 0;
+  font-size: 1.3rem;
+  opacity: 0.6;
+}
+
+.verta-puerta__media {
+  margin-top: 5rem;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16 / 7;
+}
+
+.verta-puerta__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 /* ── Respeta a quien ha pedido menos movimiento en su sistema ───────────── */
 @media (prefers-reduced-motion: reduce) {
   .verta-btn,
