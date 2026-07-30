@@ -149,6 +149,224 @@
   border-radius: 8px;
 }
 
+/* ── Sellos bajo el botón ───────────────────────────────────────────────── */
+/* Van pegados a la llamada a la acción, no en una franja aparte: la duda
+   ("¿me irritará?", "¿cuándo llega?") aparece justo al mirar el botón. */
+.verta-hero__sellos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem 2rem;
+  margin: 2.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.3rem;
+  opacity: 0.75;
+}
+
+.verta-hero__sellos li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.verta-hero__tick {
+  color: rgb(var(--color-button));
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* ── Entrada de la sección ──────────────────────────────────────────────── */
+/* Fade y unos pocos píxeles de subida. Nada más: cualquier movimiento mayor
+   se lee como plantilla, y este hero busca lo contrario. */
+@keyframes verta-entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.verta-hero__texto,
+.verta-hero__media {
+  animation: verta-entra 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* La foto entra un pelín después que el texto: primero se lee, luego se ve. */
+.verta-hero__media {
+  animation-delay: 0.12s;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   DISPOSICIONES DEL HERO
+   Tres composiciones sobre la misma estructura de HTML. Se eligen desde el
+   panel, así que probar una variante no pasa por tocar código.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ── A · Galería ────────────────────────────────────────────────────────── */
+/* Dos columnas 45/55 con mucho aire alrededor del producto, como una pieza
+   expuesta. Es la única de las tres que deja titular, precio, botón y sellos
+   de confianza por encima del pliegue a la vez. */
+@media screen and (min-width: 990px) {
+  .verta-hero--galeria .verta-hero__inner {
+    grid-template-columns: 45fr 55fr;
+    gap: 7rem;
+    align-items: center;
+    text-align: left;
+  }
+
+  .verta-hero--galeria .verta-hero__texto {
+    max-width: 46rem;
+    margin-inline: 0;
+  }
+
+  .verta-hero--galeria .verta-hero__sub {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .verta-hero--galeria .verta-hero__compra,
+  .verta-hero--galeria .verta-hero__sellos {
+    justify-content: flex-start;
+  }
+
+  /* El aire alrededor del producto es la mitad del efecto: sin él, la foto
+     parece un banner; con él, parece una pieza en una vitrina. */
+  .verta-hero--galeria .verta-hero__media {
+    padding: 4rem;
+  }
+}
+
+.verta-hero--galeria .verta-hero__titulo {
+  font-size: clamp(3.2rem, 4.6vw, 5.6rem);
+}
+
+.verta-hero--galeria .verta-hero__img {
+  border-radius: 10px;
+  box-shadow: 0 40px 80px -34px rgba(20, 20, 15, 0.5);
+}
+
+/* ── B · Flotante ───────────────────────────────────────────────────────── */
+/* El producto ocupa un tercio, ligeramente inclinado y con sombra suave, como
+   si estuviera suspendido. Deja más sitio al titular, que es lo que quiere
+   quien apuesta por la tipografía como protagonista. */
+@media screen and (min-width: 990px) {
+  .verta-hero--flotante .verta-hero__inner {
+    grid-template-columns: 62fr 38fr;
+    gap: 6rem;
+    align-items: center;
+    text-align: left;
+  }
+
+  .verta-hero--flotante .verta-hero__texto {
+    max-width: 56rem;
+    margin-inline: 0;
+  }
+
+  .verta-hero--flotante .verta-hero__sub {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .verta-hero--flotante .verta-hero__compra,
+  .verta-hero--flotante .verta-hero__sellos {
+    justify-content: flex-start;
+  }
+}
+
+.verta-hero--flotante .verta-hero__img {
+  border-radius: 10px;
+  transform: rotate(-4deg);
+  box-shadow: 0 50px 90px -35px rgba(20, 20, 15, 0.55);
+  animation: verta-entra 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) 0.12s both,
+    verta-flota 7s ease-in-out 1s infinite;
+}
+
+/* Flotación mínima: 8 píxeles arriba y abajo. Lo justo para que el objeto
+   parezca suspendido y no para que llame la atención. */
+@keyframes verta-flota {
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-4deg) translateY(-8px);
+  }
+}
+
+/* ── C · Editorial ──────────────────────────────────────────────────────── */
+/* La foto ocupa el hero entero y el texto va encima. Máximo impacto y mínima
+   información: sin precio ni descripción, que aparecen más abajo.
+
+   Los colores no se escriben a mano: se redefinen aquí las mismas variables
+   que usa todo lo demás, así que titular, antetítulo y botón se adaptan solos
+   a fondo oscuro sin duplicar ni una regla. */
+.verta-hero--editorial {
+  --color-foreground: 242, 238, 231;
+  --color-button: 242, 238, 231;
+  --color-button-text: 20, 20, 15;
+}
+
+.verta-hero--editorial .verta-hero__inner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  gap: 0;
+  min-height: 64rem;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.verta-hero--editorial .verta-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.verta-hero--editorial .verta-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  border-radius: 0;
+}
+
+/* Velo suave y plano, sin degradado marcado: solo lo justo para que el texto
+   claro cumpla el contraste mínimo sobre las zonas iluminadas de la foto. */
+.verta-hero--editorial .verta-hero__inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(14, 14, 10, 0.46);
+}
+
+.verta-hero--editorial .verta-hero__texto {
+  padding: 6rem 2rem;
+}
+
+.verta-hero--editorial .verta-hero__titulo {
+  margin-bottom: 3.2rem;
+}
+
+@media screen and (max-width: 749px) {
+  .verta-hero--editorial .verta-hero__inner {
+    min-height: 58rem;
+    border-radius: 8px;
+  }
+
+  .verta-hero--editorial .verta-hero__texto {
+    padding: 4rem 1.6rem;
+  }
+}
+
 /* ── Cabecera común de sección ──────────────────────────────────────────── */
 .verta-cabecera {
   max-width: 62rem;
@@ -1159,5 +1377,19 @@
   .verta-faq__icono::before,
   .verta-faq__icono::after {
     transition: none;
+  }
+
+  /* Nada de entradas ni flotación para quien ha pedido menos movimiento. El
+     producto se queda inclinado, que eso es composición y no animación. */
+  .verta-hero__texto,
+  .verta-hero__media,
+  .verta-hero--flotante .verta-hero__img {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .verta-hero--flotante .verta-hero__img {
+    transform: rotate(-4deg);
   }
 }

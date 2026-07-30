@@ -6,13 +6,15 @@
         "producto": "pack-esencial",
         "eyebrow": "Cosmética masculina",
         "titulo": "Dos pasos. Cinco minutos. Toda tu rutina.",
-        "subtitulo": "Hidratación diaria con ácido hialurónico y niacinamida. Sin perfume, sin siete frascos, sin pensar en ello.",
-        "texto_boton": "Añadir al carrito",
+        "subtitulo": "La rutina facial diseñada para hombres que quieren verse bien sin complicarse.",
+        "texto_boton": "Comprar kit",
         "nota_precio": "Limpiador 150 ml + crema 50 ml",
         "garantia": "Envío en 24 h · 14 días para devolverlo",
         "color_scheme": "scheme-1",
-        "padding_top": 80,
-        "padding_bottom": 80
+        "padding_top": 56,
+        "padding_bottom": 72,
+        "disposicion": "galeria",
+        "indicadores": "Sin perfume\nVegano\nFabricado en España\nEnvío en 24 h"
       }
     },
     "confianza": {
