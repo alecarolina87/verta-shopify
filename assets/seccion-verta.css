@@ -236,17 +236,38 @@
   /* El aire alrededor del producto es la mitad del efecto: sin él, la foto
      parece un banner; con él, parece una pieza en una vitrina. */
   .verta-hero--galeria .verta-hero__media {
-    padding: 4rem;
+    padding: 4.5rem;
   }
+}
+
+/* Vitrina. Dos capas sobre el fondo de la sección:
+
+   1. Un halo radial centrado en el producto, que lo despega del fondo como si
+      tuviera una luz detrás.
+   2. Un panel un punto más claro que la sección.
+
+   Las dos salen del color de texto del esquema con muy poca opacidad, así que
+   funcionan igual sobre fondo negro que sobre hueso: se aclaran u oscurecen
+   solas. Es lo que evita que una caja negra sobre fondo negro se disuelva. */
+.verta-hero--galeria .verta-hero__media {
+  padding: 2.4rem;
+  border-radius: 16px;
+  background:
+    radial-gradient(58% 52% at 50% 44%, rgba(var(--color-foreground), 0.13), transparent 72%),
+    rgba(var(--color-foreground), 0.04);
 }
 
 .verta-hero--galeria .verta-hero__titulo {
   font-size: clamp(3.2rem, 4.6vw, 5.6rem);
 }
 
+/* Sombra para separarlo del fondo, y un filo de un píxel para cuando el fondo
+   es oscuro: la caja del kit es negra y sin ese filo pierde los bordes y se
+   funde con la sección. El filo sale del color de texto del esquema, así que
+   se aclara u oscurece solo según dónde se ponga la sección. */
 .verta-hero--galeria .verta-hero__img {
   border-radius: 10px;
-  box-shadow: 0 40px 80px -34px rgba(20, 20, 15, 0.5);
+  box-shadow: 0 40px 80px -34px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(var(--color-foreground), 0.14);
 }
 
 /* ── B · Flotante ───────────────────────────────────────────────────────── */
