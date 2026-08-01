@@ -5,7 +5,7 @@ masculino. **VERTA es una marca ficticia**: este proyecto existe como muestra de
 trabajo, no hay negocio detrás, y los testimonios y las imágenes de resultados
 están etiquetados como ilustrativos dentro de la propia página.
 
-Hecho por [Alejandra Ramos](https://alejandra-ramos.vercel.app).
+Hecho por [Alejandra Ramos](https://alejandraramos.dev).
 
 ---
 
